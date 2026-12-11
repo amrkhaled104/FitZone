@@ -1,19 +1,19 @@
 # FitZone — Architecture
 
-> شرح نصي بسيط لبنية المشروع. مفيش Backend ومفيش Build step.
+> A straightforward walkthrough of the project structure. No backend and no build step.
 
 ---
 
-## 1. نظرة عامة
+## 1. Overview
 
-FitZone موقع **Multi-Page** ثابت، متقسّم بـ **Feature-Driven Architecture**:
+FitZone is a static **multi-page** website organized with a **Feature-Driven Architecture**:
 
-- كل صفحة HTML مسؤولة عن الهيكل والمحتوى الثابت.
-- Bootstrap مسؤول عن التخطيط والمكونات (Modals, Carousel, Accordion, Toast).
-- JavaScript مسؤول عن أي حاجة متغيرة: رسم الكروت من الداتا، الفورمات، الحفظ في المتصفح، الحماية.
-- كل البيانات الثابتة في مكان واحد: `core/data.js`.
-- كل بيانات المستخدم في `localStorage`.
-- المشترك بين الصفحات في `core/`، وكل ميزة في مجلدها تحت `features/`، والأصول في `assets/`.
+- Each HTML page owns its markup and static content.
+- Bootstrap handles layout and components (modals, carousel, accordion, toast).
+- JavaScript handles everything dynamic: rendering cards from data, forms, browser storage, and route protection.
+- All static data lives in one place: `core/data.js`.
+- All user data lives in `localStorage`.
+- Shared code lives in `core/`, every feature has its own folder under `features/`, and assets live in `assets/`.
 
 ```text
 HTML (structure)  +  Bootstrap (UI)  +  Vanilla JS (behavior)
@@ -26,80 +26,80 @@ HTML (structure)  +  Bootstrap (UI)  +  Vanilla JS (behavior)
 
 ---
 
-## 2. طبقات الملفات
+## 2. File Layers
 
-### 2.1 `core/data.js` — مصدر الداتا الوحيد
+### 2.1 `core/data.js` — single source of data
 
-بيحتوي على كل الداتا الثابتة:
+Contains all static data:
 
-| الاسم | المحتوى |
+| Name | Contents |
 |---|---|
-| `PLANS` | 3 باقات + السعر والمدة والمميزات |
-| `TRAINERS` | 4 مدربين + التخصص والخبرة والصورة |
-| `ARTICLES` | 4 مقالات + التصنيف والمحتوى |
-| `MUSCLES` | مجموعات العضلات المستخدمة في الفلترة |
-| `LEVELS` | مستويات التمرين (مبتدئ / متوسط / محترف) |
-| `EXERCISES` | 15 تمرين + الصورة والعضلة والنصيحة |
-| `SCHEDULE` | جدول الأسبوع (7 أيام) |
+| `PLANS` | 3 plans + price, duration, and features |
+| `TRAINERS` | 4 trainers + specialty, experience, and image |
+| `ARTICLES` | 4 articles + category and content |
+| `MUSCLES` | Muscle groups used for filtering |
+| `LEVELS` | Workout levels (Beginner / Intermediate / Pro) |
+| `EXERCISES` | 15 exercises + image, muscle, and tip |
+| `SCHEDULE` | Weekly schedule (7 days) |
 
-ومعاهم دوال مساعدة صغيرة:
+Plus two small helpers:
 
-- `getExercise(id)` — ترجّع التمرين بالـ ID.
-- `getAmount(exercise, level)` — ترجّع عدد التكرارات/المدة حسب المستوى.
+- `getExercise(id)` — returns an exercise by ID.
+- `getAmount(exercise, level)` — returns reps/duration for a given level.
 
-**قاعدة:** أي محتوى جديد (باقة، مدرب، مقال، تمرين) يتضاف هنا بس. ممنوع تكرار الداتا في صفحة أو ملف تاني.
+**Rule:** any new content (plan, trainer, article, exercise) is added here only. Never duplicate data in a page or another file.
 
-### 2.2 `core/auth.js` — المستخدمون والحماية
+### 2.2 `core/auth.js` — users & protection
 
-مسؤول عن:
+Responsible for:
 
-- `Auth.getUsers()` / `Auth.saveUsers()` — قراءة وكتابة قائمة الحسابات.
-- `Auth.getCurrentEmail()` — إيميل المستخدم الحالي من `localStorage` (لو "افتكرني") أو `sessionStorage`.
-- `Auth.currentUser()` — بيرجّع بيانات المستخدم الحالي، وبيطبع الحقول الناقصة للحسابات القديمة.
+- `Auth.getUsers()` / `Auth.saveUsers()` — read and write the accounts list.
+- `Auth.getCurrentEmail()` — current user's email from `localStorage` (if "Remember me") or `sessionStorage`.
+- `Auth.currentUser()` — returns the current user's data and normalizes missing fields on legacy accounts.
 - `Auth.register()` / `Auth.login()` / `Auth.logout()`.
-- `Auth.updateUser()` — تحديث مستخدم بعد اشتراك أو حجز أو تعديل بيانات.
-- `Auth.requireLogin(page)` — حماية الصفحات والرجوع للصفحة المطلوبة بعد الدخول.
-- `Auth.redirectIfLoggedIn()` — منع فتح login/register لمستخدم داخل.
-- توجيه مسارات login/profile تلقائيًا حسب هل الصفحة في الجذر أو في `pages/`.
+- `Auth.updateUser()` — updates a user after subscribing, booking, or editing profile data.
+- `Auth.requireLogin(page)` — protects pages and returns to the requested page after login.
+- `Auth.redirectIfLoggedIn()` — prevents signed-in users from opening login/register.
+- Resolves login/profile paths automatically depending on whether the current page is at the root or in `pages/`.
 
-ومعاه أدوات التحقق:
+Validation helpers:
 
-- `Validate` — قواعد الاسم والإيميل والموبايل المصري والباسورد.
-- `setFieldState(input, isValid)` — إضافة/إزالة كلاسات Bootstrap (`is-valid` / `is-invalid`).
+- `Validate` — name, email, Egyptian mobile, and password rules.
+- `setFieldState(input, isValid)` — adds/removes Bootstrap classes (`is-valid` / `is-invalid`).
 
-### 2.3 `core/ui.js` — الواجهة المشتركة
+### 2.3 `core/ui.js` — shared UI
 
-مسؤول عن:
+Responsible for:
 
-- رسم الـ **Navbar** في `#navbar` حسب حالة الدخول.
-- رسم الـ **Footer** في `#footer`.
-- `showToast(message, type)` — رسائل سريعة.
-- `initCounters()` — عدّاد الأرقام في الصفحة الرئيسية.
-- دوال مساعدة: `escapeHTML`, `formatDate`, `todayISO`, `addMonths`, `daysBetween`.
-- تشغيل الـ Navbar والـ Footer والعدّاد عند `DOMContentLoaded`.
-- ضبط مسارات الـ Navbar والـ Footer تلقائيًا حسب هل الصفحة في الجذر (`index.html`) أو في `pages/`.
+- Rendering the **navbar** into `#navbar` based on auth state.
+- Rendering the **footer** into `#footer`.
+- `showToast(message, type)` — quick notifications.
+- `initCounters()` — home-page number counters.
+- Helpers: `escapeHTML`, `formatDate`, `todayISO`, `addMonths`, `daysBetween`.
+- Boots the navbar, footer, and counters on `DOMContentLoaded`.
+- Adjusts navbar/footer links automatically depending on whether the page is at the root (`index.html`) or in `pages/`.
 
-### 2.4 ملفات الميزات — سلوك كل صفحة
+### 2.4 Feature files — per-page behavior
 
-كل صفحة ليها ملف واحد داخل مجلد الميزة:
+Each page has exactly one file inside its feature folder:
 
-| الملف | المسؤولية |
+| File | Responsibility |
 |---|---|
-| `features/auth/register.js` | فورم التسجيل + قوة الباسورد |
-| `features/auth/login.js` | فورم الدخول + "افتكرني" |
-| `features/auth/profile.js` | بيانات الحساب + الإحصائيات + التعديل |
-| `features/plans/plans.js` | كروت الباقات + المقارنة + الاشتراك |
-| `features/workouts/workouts.js` | الجدول + المستويات + المكتبة + المفضلة |
-| `features/trainers/trainers.js` | كروت المدربين + الحجز |
-| `features/articles/articles.js` | كروت المقالات + البحث + Modal |
-| `features/bmi/bmi.js` | الحساب + المقياس + النصيحة |
-| `features/contact/contact.js` | فورم التواصل + عداد الحروف |
+| `features/auth/register.js` | Registration form + password strength |
+| `features/auth/login.js` | Login form + "Remember me" |
+| `features/auth/profile.js` | Account data + stats + editing |
+| `features/plans/plans.js` | Plan cards + comparison + subscription |
+| `features/workouts/workouts.js` | Schedule + levels + library + favorites |
+| `features/trainers/trainers.js` | Trainer cards + booking |
+| `features/articles/articles.js` | Article cards + search + modal |
+| `features/bmi/bmi.js` | Calculation + scale + advice |
+| `features/contact/contact.js` | Contact form + character counter |
 
-**مفيش `utils.js` مشترك عن قصد.** أي دالة مشتركة فعلًا مكانها `core/ui.js` أو `core/auth.js`، وأي حاجة خاصة بصفحة تفضل في ملفها داخل `features/`.
+**There is deliberately no shared `utils.js`.** A truly shared function belongs in `core/ui.js` or `core/auth.js`; anything page-specific stays in its own feature file.
 
 ---
 
-## 3. ترتيب التحميل
+## 3. Load Order
 
 ```text
 bootstrap.bundle.min.js
@@ -113,101 +113,101 @@ core/ui.js
 features/[feature]/[page].js
 ```
 
-الصفحات اللي في `pages/` بتستخدم `../` قبل مسارات `core/` و`assets/` و`features/`، مثل:
+Pages under `pages/` prefix `core/`, `assets/`, and `features/` paths with `../`, for example:
 
 ```text
 ../core/data.js → ../core/auth.js → ../core/ui.js → ../features/plans/plans.js
 ```
 
-`pages/profile.html` استثناء بسيط: بيحمّل `../core/auth.js` في الـ `<head>` الأول عشان ينادي `Auth.requireLogin("profile.html")` قبل ما الصفحة تترسم.
+`pages/profile.html` is a small exception: it loads `../core/auth.js` in the `<head>` first so it can call `Auth.requireLogin("profile.html")` before the page renders.
 
 ---
 
-## 4. تدفق البيانات
+## 4. Data Flows
 
-### 4.1 الاشتراك في باقة
+### 4.1 Subscribing to a plan
 
 ```text
-features/plans/plans.js → يقرأ PLANS من core/data.js
-         → المستخدم يختار باقة
-         → Modal يفتح
-         → Validation للتاريخ والهدف
+features/plans/plans.js → reads PLANS from core/data.js
+         → user picks a plan
+         → modal opens
+         → validation for date and goal
          → user.plan = {...}
          → Auth.updateUser(user)
          → localStorage: fz_users
-         → features/auth/profile.js يقرأ user.plan ويعرضه
+         → features/auth/profile.js reads user.plan and renders it
 ```
 
-### 4.2 حجز سيشن
+### 4.2 Booking a session
 
 ```text
-features/trainers/trainers.js → يقرأ TRAINERS
-            → المستخدم يختار مدرب
-            → Validation للتاريخ (اليوم → +شهر) والوقت
+features/trainers/trainers.js → reads TRAINERS
+            → user picks a trainer
+            → validation for date (today → +1 month) and time
             → user.bookings.push({...})
             → Auth.updateUser(user)
-            → features/auth/profile.js يعرض الحجوزات ويسمح بإلغائها
+            → features/auth/profile.js renders bookings and allows cancellation
 ```
 
-### 4.3 المفضلة وسجل التمارين
+### 4.3 Favorites and workout log
 
 ```text
 features/workouts/workouts.js → user.favorites / user.workoutLog
             → Auth.updateUser(user)
-            → features/auth/profile.js يعرض الإحصائيات والمفضلة
+            → features/auth/profile.js renders stats and favorites
 ```
 
-### 4.4 رسائل التواصل
+### 4.4 Contact messages
 
 ```text
-features/contact/contact.js → Validation
+features/contact/contact.js → validation
            → localStorage: fz_messages
-           → رسالة نجاح للمستخدم
+           → success message shown to the user
 ```
 
 ---
 
-## 5. المصادقة والحماية
+## 5. Authentication & Protection
 
-| الحالة | السلوك |
+| Case | Behavior |
 |---|---|
-| مستخدم جديد | `Auth.register` ينشئ حساب بكل الحقول (`plan`, `bookings`, `favorites`, `workoutLog`) |
-| تسجيل دخول | `Auth.login` يتحقق من الإيميل والباسورد |
-| "افتكرني" | الجلسة تتخزن في `localStorage`، وإلا في `sessionStorage` |
-| تسجيل خروج | مسح `fz_current` من الاثنين والرجوع لـ login |
-| صفحة محمية | `Auth.requireLogin` يحفظ الصفحة في `fz_redirect` ثم يحوّل لـ login |
-| بعد الدخول | الرجوع للصفحة المحفوظة، أو `pages/profile.html` |
+| New user | `Auth.register` creates an account with all fields (`plan`, `bookings`, `favorites`, `workoutLog`) |
+| Login | `Auth.login` verifies email and password |
+| "Remember me" | Session is stored in `localStorage`; otherwise in `sessionStorage` |
+| Logout | Clears `fz_current` from both stores and returns to login |
+| Protected page | `Auth.requireLogin` saves the page in `fz_redirect`, then redirects to login |
+| After login | Returns to the saved page, or `pages/profile.html` |
 
-> الباسورد محفوظ كنص عادي. ده مقصود لمشروع تعليمي، ومش مناسب لموقع حقيقي.
+> Passwords are stored as plain text. This is intentional for an educational project and is not suitable for a real website.
 
 ---
 
-## 6. التخزين المحلي
+## 6. Local Storage
 
-| المفتاح | النوع | المحتوى |
+| Key | Type | Contents |
 |---|---|---|
-| `fz_users` | localStorage | كل الحسابات |
-| `fz_current` | localStorage / sessionStorage | إيميل المستخدم الحالي |
-| `fz_messages` | localStorage | رسائل التواصل |
-| `fz_level` | localStorage | مستوى التمارين المختار |
-| `fz_redirect` | sessionStorage | الصفحة المطلوبة قبل الدخول |
+| `fz_users` | localStorage | All accounts |
+| `fz_current` | localStorage / sessionStorage | Current user's email |
+| `fz_messages` | localStorage | Contact messages |
+| `fz_level` | localStorage | Selected workout level |
+| `fz_redirect` | sessionStorage | Requested page before login |
 
 ---
 
-## 7. القيود المقصودة
+## 7. Intentional Constraints
 
-- مفيش Backend ولا API.
-- مفيش Framework ولا Bundler.
-- مفيش TypeScript ولا Design Patterns معقدة.
-- كل النصوص الظاهرة للمستخدم بالعربي واتجاه الصفحة RTL.
-- التصميم موحّد من `assets/css/style.css`، ومفيش تعديل عليه إلا لإضافة كلاس ناقص.
+- No backend and no API.
+- No framework and no bundler.
+- No TypeScript and no complex design patterns.
+- All user-facing text is Arabic and the page direction is RTL.
+- Styling is centralized in `assets/css/style.css`; edits are limited to adding missing classes.
 
 ---
 
-## 8. إضافة محتوى جديد
+## 8. Adding New Content
 
-1. **تمرين جديد:** ضيفه في `EXERCISES` داخل `core/data.js` + الصورة في `assets/images/exercises/` + ضيفه في `SCHEDULE` لو مطلوب.
-2. **مدرب جديد:** ضيفه في `TRAINERS` + الصورة في `assets/images/trainers/`.
-3. **مقال جديد:** ضيفه في `ARTICLES`.
-4. **باقة جديدة:** ضيفها في `PLANS` (الكروت وجدول المقارنة هيترسموا تلقائيًا).
-5. **صفحة جديدة:** ضيفها في `pages/` + ملف JS خاص بها في `features/[feature]/` + سكربتات `../core/data.js` و`../core/auth.js` و`../core/ui.js` قبلها.
+1. **New exercise:** add it to `EXERCISES` in `core/data.js` + the image in `assets/images/exercises/` + add it to `SCHEDULE` if needed.
+2. **New trainer:** add them to `TRAINERS` + the image in `assets/images/trainers/`.
+3. **New article:** add it to `ARTICLES`.
+4. **New plan:** add it to `PLANS` (cards and the comparison table render automatically).
+5. **New page:** add it under `pages/` + its own JS file under `features/[feature]/` + load `../core/data.js`, `../core/auth.js`, and `../core/ui.js` before it.

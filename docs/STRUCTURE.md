@@ -1,38 +1,38 @@
 # FitZone — Structure
 
-> شجرة الملفات ووظيفة كل ملف. المسارات نسبية من جذر المشروع.
-> المشروع متقسّم بـ **Feature-Driven Architecture**: المشترك في `core/`، كل ميزة في `features/`، والأصول في `assets/`.
+> File tree and the purpose of each file. Paths are relative to the project root.
+> The project follows a **Feature-Driven Architecture**: shared code in `core/`, each feature in `features/`, and assets in `assets/`.
 
 ```text
 FitZone/
 │
-├── index.html              الصفحة الرئيسية: Hero Carousel + المميزات + العدّاد + عن الجيم + CTA
-├── README.md               نظرة عامة + التشغيل + التقنيات + الصفحات + التخزين
+├── index.html              Home page: hero carousel + features + counters + about + CTA
+├── README.md               Overview + running + technologies + pages + storage
 │
-├── pages/                  كل صفحات الموقع ما عدا الرئيسية
-│   ├── login.html          تسجيل الدخول + "افتكرني" + نسيت الباسورد
-│   ├── register.html       إنشاء حساب: فورم التسجيل + Modal الشروط والأحكام
-│   ├── profile.html        حسابي (محمية): البيانات + الإحصائيات + الباقة + الحجوزات + المفضلة
-│   ├── plans.html          الباقات + جدول المقارنة + الأسئلة الشائعة + Modal الاشتراك
-│   ├── workouts.html       جدول الأسبوع + المستويات + مكتبة التمارين + Modal الشرح
-│   ├── trainers.html       كروت المدربين + Modal حجز سيشن
-│   ├── articles.html       كروت المقالات + البحث + Modal قراءة المقال
-│   ├── bmi.html            حاسبة BMI + المقياس + الوزن المثالي + السعرات
-│   └── contact.html        بيانات التواصل + فورم الرسالة + عداد الحروف
+├── pages/                  Every page except the home page
+│   ├── login.html          Sign in + "Remember me" + forgot password
+│   ├── register.html       Create an account: registration form + terms modal
+│   ├── profile.html        My account (protected): data + stats + plan + bookings + favorites
+│   ├── plans.html          Plans + comparison table + FAQ + subscribe modal
+│   ├── workouts.html       Weekly schedule + levels + exercise library + details modal
+│   ├── trainers.html       Trainer cards + session booking modal
+│   ├── articles.html       Article cards + search + article modal
+│   ├── bmi.html            BMI calculator + scale + ideal weight + calories
+│   └── contact.html        Contact details + message form + character counter
 │
 ├── assets/
 │   ├── css/
-│   │   └── style.css       التصميم المخصص: الألوان، الـ Navbar، الكروت، الجداول، الـ Modals، الـ RTL
+│   │   └── style.css       Custom design: colors, navbar, cards, tables, modals, RTL
 │   └── images/
 │       ├── hero/
-│       │   ├── hero1.svg   صورة الهيرو الأولى (ابدأ رحلتك)
-│       │   ├── hero2.svg   صورة الهيرو الثانية (مدربين محترفين) + خلفية سكشن CTA
-│       │   └── hero3.svg   صورة الهيرو الثالثة (اعرف جسمك) + صورة سكشن "مين إحنا؟"
+│       │   ├── hero1.svg   Hero slide 1 (start your journey)
+│       │   ├── hero2.svg   Hero slide 2 (professional trainers) + CTA background
+│       │   └── hero3.svg   Hero slide 3 (know your body) + "Who are we?" image
 │       ├── trainers/
-│       │   ├── trainer1.svg    صورة المدرب عمر خالد
-│       │   ├── trainer2.svg    صورة المدربة سارة أحمد
-│       │   ├── trainer3.svg    صورة المدرب محمود علي
-│       │   └── trainer4.svg    صورة المدربة نور حسن
+│       │   ├── trainer1.svg    Trainer Omar Khaled
+│       │   ├── trainer2.svg    Trainer Sara Ahmed
+│       │   ├── trainer3.svg    Trainer Mahmoud Ali
+│       │   └── trainer4.svg    Trainer Nour Hassan
 │       └── exercises/
 │           ├── bench-press.gif     Bench Press
 │           ├── push-ups.gif        Push Ups
@@ -50,45 +50,42 @@ FitZone/
 │           ├── running.gif         Running
 │           └── jump-rope.gif       Jump Rope
 │
-├── core/                   المشترك بين كل الصفحات
-│   ├── data.js             المصدر الوحيد للداتا: الباقات، المدربين، المقالات، التمارين، الجدول
-│   ├── auth.js             الحسابات: register/login/logout/requireLogin + Validation
-│   └── ui.js               الواجهة المشتركة: Navbar + Footer + Toast + العدّاد + دوال مساعدة
+├── core/                   Shared across all pages
+│   ├── data.js             Single source of data: plans, trainers, articles, exercises, schedule
+│   ├── auth.js             Accounts: register/login/logout/requireLogin + validation
+│   └── ui.js               Shared UI: navbar + footer + toast + counters + helpers
 │
-├── features/               كل ميزة في مجلد مستقل
+├── features/               One folder per feature
 │   ├── auth/
-│   │   ├── login.js        منطق تسجيل الدخول + "افتكرني"
-│   │   ├── register.js     منطق التسجيل + قوة الباسورد
-│   │   └── profile.js      بيانات الحساب + الإحصائيات + الباقة + الحجوزات + المفضلة + التعديل
+│   │   ├── login.js        Login logic + "Remember me"
+│   │   ├── register.js     Registration logic + password strength
+│   │   └── profile.js      Account data + stats + plan + bookings + favorites + editing
 │   ├── plans/
-│   │   └── plans.js        رسم الباقات والمقارنة + الاشتراك
+│   │   └── plans.js        Render plans and comparison + subscription
 │   ├── workouts/
-│   │   └── workouts.js     الجدول الأسبوعي + المستويات + البحث + الفلترة + المفضلة
+│   │   └── workouts.js     Weekly schedule + levels + search + filtering + favorites
 │   ├── trainers/
-│   │   └── trainers.js     رسم المدربين + الحجز
+│   │   └── trainers.js     Render trainers + booking
 │   ├── articles/
-│   │   └── articles.js     رسم المقالات + البحث + Modal
+│   │   └── articles.js     Render articles + search + modal
 │   ├── bmi/
-│   │   └── bmi.js          حساب BMI + التصنيف + المؤشر + السعرات
+│   │   └── bmi.js          BMI calculation + classification + gauge + calories
 │   └── contact/
-│       └── contact.js      فورم التواصل + عداد الحروف + حفظ الرسائل
+│       └── contact.js      Contact form + character counter + saving messages
 │
 └── docs/
-    ├── INVENTORY.md        سجل كل ملف وحالته ونتائج المراجعة
-    ├── BUGS.md             سجل الأخطاء والخطورة والحالة وخطوات الاختبار
-    ├── README-AR.md        دليل سريع بالعربي للمشروع والتشغيل
-    ├── ARCHITECTURE.md     شرح البنية وتدفق البيانات والمصادقة
-    ├── STRUCTURE.md        الملف اللي انت بتقراه: شجرة الملفات
-    ├── TESTING.md          خطة ونتائج اختبار كل صفحة
-    └── HOW-TO-RUN.md       خطوات التشغيل والتحقق من البيانات
+    ├── README.md           Quick guide to the project and how to run it
+    ├── ARCHITECTURE.md     Architecture, data flow, authentication, and storage
+    ├── STRUCTURE.md        This file: the file tree
+    └── HOW-TO-RUN.md       Running steps and data reset
 ```
 
 ---
 
-## ملاحظات
+## Notes
 
-- **index.html في الجذر** وباقي الصفحات في `pages/`؛ عشان كده صفحات `pages/` بتستخدم `../` في مسارات `core/` و`assets/` و`features/`.
-- **مفيش ملفات مشتركة زيادة.** الدوال المشتركة في `core/ui.js` أو `core/auth.js`، والداتا في `core/data.js`، وكل صفحة ليها ملف JS واحد في `features/`.
-- **مفيش Build output.** المشروع بيتشغل مباشرة من الملفات دي.
-- **الصور:** الهيرو والمدربين SVG مؤقتة، وتمارين الـ GIF من Free Exercise DB (ملكية عامة).
-- **التوثيق:** `README.md` هو نقطة البداية، وباقي التفاصيل في `docs/`.
+- **`index.html` is at the root** and the other pages are in `pages/`; therefore pages under `pages/` prefix `core/`, `assets/`, and `features/` paths with `../`.
+- **No extra shared files.** Shared functions live in `core/ui.js` or `core/auth.js`, data lives in `core/data.js`, and each page has exactly one JS file under `features/`.
+- **No build output.** The project runs directly from these files.
+- **Images:** hero and trainer images are temporary SVGs; exercise GIFs come from Free Exercise DB (public domain).
+- **Documentation:** start with `README.md`, and see `docs/` for details.

@@ -1,93 +1,93 @@
 # FitZone — How to Run
 
-> دليل التشغيل خطوة بخطوة. المشروع **Frontend فقط**: مفيش `npm install`، مفيش Build، ومفيش Backend.
-> `index.html` في جذر المشروع، وباقي الصفحات في مجلد `pages/`.
+> Step-by-step running guide. The project is **frontend only**: no `npm install`, no build, and no backend.
+> `index.html` is at the project root, and the other pages are in the `pages/` folder.
 
 ---
 
-## 1. المتطلبات
+## 1. Requirements
 
-| المطلوب | التفاصيل |
+| Requirement | Details |
 |---|---|
-| متصفح حديث | Chrome أو Edge أو Firefox |
-| إنترنت | Bootstrap 5.3.3 وBootstrap Icons وخط Cairo بيتحملوا من CDN |
-| محرر أكواد | VS Code (مستحسن) + إضافة **Live Server** |
-| سيرفر محلي (اختياري) | Python أو Node، لو مش هتستخدم Live Server |
+| Modern browser | Chrome, Edge, or Firefox |
+| Internet | Bootstrap 5.3.3, Bootstrap Icons, and the Cairo font are loaded from CDNs |
+| Code editor | VS Code (recommended) + the **Live Server** extension |
+| Local server (optional) | Python or Node, if you don't use Live Server |
 
 ---
 
-## 2. الطريقة الموصى بها — Live Server
+## 2. Recommended Method — Live Server
 
-1. افتح فولدر المشروع في **VS Code**.
-2. كليك يمين على `index.html`.
-3. اختار **Open with Live Server**.
-4. المتصفح هيفتح على عنوان زي:
+1. Open the project folder in **VS Code**.
+2. Right-click `index.html`.
+3. Choose **Open with Live Server**.
+4. The browser opens at an address such as:
 
 ```text
 http://127.0.0.1:5500/index.html
 ```
 
-أي تعديل في HTML أو CSS أو JS هيتحدّث في المتصفح تلقائيًا.
+Any change to HTML, CSS, or JS refreshes in the browser automatically.
 
 ---
 
-## 3. طرق بديلة
+## 3. Alternatives
 
 ### Python
 
-من داخل فولدر المشروع:
+From inside the project folder:
 
 ```bash
 python -m http.server 5500
 ```
 
-وبعدين افتح:
+Then open:
 
 ```text
 http://127.0.0.1:5500/index.html
 ```
 
-### Node (من غير أي تثبيت إضافي)
+### Node (no extra installation)
 
 ```bash
 npx serve .
 ```
 
-أو أي سيرفر ستاتيك بتحبه. **مش مطلوب** `package.json` ولا Build.
+Or any static server you like. **No** `package.json` or build step is required.
 
-### فتح مباشر
+### Opening directly
 
-فتح `index.html` بالدبل كليك غالبًا هيفتح الموقع، لكن:
+Double-clicking `index.html` usually opens the site, but:
 
-- بعض المتصفحات بتقيّد `localStorage` على بروتوكول `file://`.
-- تسجيل الدخول والحماية والرجوع للصفحة المطلوبة معتمدين على `localStorage` و`sessionStorage`.
+- Some browsers restrict `localStorage` on the `file://` protocol.
+- Login, page protection, and return-to-requested-page depend on `localStorage` and `sessionStorage`.
 
-عشان كده **يفضل سيرفر محلي** أثناء الاختبار.
-
----
-
-## 4. أول تشغيل — سيناريو سريع
-
-1. افتح `index.html` وتأكد إن الصور والـ Navbar ظاهرين.
-2. اضغط **إنشاء حساب** وسجّل حساب جديد.
-3. سجّل دخول من `pages/login.html`.
-4. جرّب:
-   - اشترك في باقة من `pages/plans.html`.
-   - احجز سيشن من `pages/trainers.html`.
-   - احفظ تمرين في المفضلة من `pages/workouts.html`.
-   - احسب BMI من `pages/bmi.html`.
-   - ابعت رسالة من `pages/contact.html`.
-5. افتح `pages/profile.html` وتأكد إن كل البيانات اللي عملتها ظاهرة.
+For that reason, a **local server is preferred** during testing.
 
 ---
 
-## 5. إعادة ضبط البيانات
+## 4. First Run — Quick Scenario
 
-كل البيانات محفوظة في متصفحك. عشان تبدأ من الصفر:
+1. Open `index.html` and confirm the images and navbar render.
+2. Click **Create Account** and register a new user.
+3. Sign in from `pages/login.html`.
+4. Try:
+   - Subscribing to a plan from `pages/plans.html`.
+   - Booking a session from `pages/trainers.html`.
+   - Saving an exercise to favorites from `pages/workouts.html`.
+   - Calculating BMI from `pages/bmi.html`.
+   - Sending a message from `pages/contact.html`.
+5. Open `pages/profile.html` and confirm all the data you created is shown.
+
+---
+
+## 5. Resetting Data
+
+All data is stored in your browser. To start from scratch:
 
 **DevTools → Application → Storage → Clear site data**
 
-أو من الـ Console:
+Or from the Console:
 
 ```js
 localStorage.clear();
@@ -95,39 +95,37 @@ sessionStorage.clear();
 location.reload();
 ```
 
-### المفاتيح المستخدمة
+### Keys Used
 
-| المفتاح | المحتوى |
+| Key | Contents |
 |---|---|
-| `fz_users` | كل الحسابات |
-| `fz_current` | إيميل المستخدم الحالي |
-| `fz_messages` | رسائل التواصل |
-| `fz_level` | مستوى التمارين المختار |
-| `fz_redirect` | الصفحة المطلوبة قبل الدخول (session) |
+| `fz_users` | All accounts |
+| `fz_current` | Current user's email |
+| `fz_messages` | Contact messages |
+| `fz_level` | Selected workout level |
+| `fz_redirect` | Requested page before login (session) |
 
-> في **Application → Local Storage** هتلاقي بيانات كل الحسابات. الباسورد مخزّن كنص عادي، وده مقصود لمشروع تعليمي فقط.
+> Under **Application → Local Storage** you can see every account's data. Passwords are stored as plain text, which is intentional for an educational project only.
 
 ---
 
-## 6. الاختبار السريع
+## 6. Quick Check
 
-1. افتح **DevTools → Console** في كل صفحة — المفروض مفيش أخطاء.
-2. افتح **Network** وفلتر على `404` — المفروض مفيش ملفات محلية ناقصة.
-3. جرّب العرضين:
+1. Open **DevTools → Console** on every page — there should be no errors.
+2. Open **Network** and filter by `404` — there should be no missing local files.
+3. Test two widths:
    - **Desktop:** 1280px
-   - **Mobile:** 360px (تأكد إن مفيش سكرول أفقي)
-4. جرّب الفلو الكامل: تسجيل → دخول → اشتراك → حجز → مفضلة → بروفايل → خروج.
-
-خطة الاختبار الكاملة ونتائجها في [`TESTING.md`](TESTING.md).
+   - **Mobile:** 360px (make sure there is no horizontal scroll)
+4. Run the full flow: register → login → subscribe → book → favorites → profile → logout.
 
 ---
 
-## 7. مشاكل شائعة
+## 7. Common Issues
 
-| المشكلة | الحل |
+| Issue | Solution |
 |---|---|
-| الصفحة بدون تنسيق | تأكد إن فيه إنترنت؛ Bootstrap والخط من CDN |
-| تسجيل الدخول مش شغال | شغّل المشروع على سيرفر محلي مش `file://` |
-| بيانات قديمة/غريبة | امسح `fz_users` و`fz_current` من Application ثم أعد التحميل |
-| `pages/profile.html` بتحوّل لـ login | طبيعي: الصفحة محمية، سجّل دخول الأول |
-| تغييرات مش ظاهرة | اعمل Hard Refresh (`Ctrl + F5`) |
+| Page has no styling | Make sure you're online; Bootstrap and the font come from CDNs |
+| Login doesn't work | Run the project on a local server, not `file://` |
+| Old or unexpected data | Clear `fz_users` and `fz_current` under Application, then reload |
+| `pages/profile.html` redirects to login | Expected: the page is protected — sign in first |
+| Changes don't appear | Hard refresh (`Ctrl + F5`) |

@@ -1,66 +1,65 @@
-# FitZone 💪 — موقع جيم ولياقة
+# FitZone 💪 — Gym & Fitness Website
 
-مشروع تعليمي (Frontend فقط) لموقع جيم، مبني بـ **HTML + Bootstrap 5 RTL + JavaScript**، وكل بيانات المستخدم بتتخزن محليًا في المتصفح من غير أي Backend.
+An educational frontend-only gym website built with **HTML + Bootstrap 5 RTL + JavaScript**. All user data is stored locally in the browser — there is no backend.
 
-## حالة المشروع
+## Project Status
 
-- كل صفحات الموقع (10 صفحات) وكل ملفات الـ JavaScript موجودة وشغالة.
-- المشروع متقسّم بـ **Feature-Driven Architecture**: كل ميزة ليها مجلدها في `features/`، والمشترك في `core/`، والأصول في `assets/`.
-- الفحص الحالي: **مفيش Console errors** على أي صفحة، ومفيش صور أو ملفات مكسورة، ومفيش overflow على الموبايل.
-- **5 ملاحظات** اتسجلت واتصلحت كلها — مفيش أخطاء معروفة مفتوحة. التفاصيل في [`docs/BUGS.md`](docs/BUGS.md).
-- سجل كل ملف ووظيفته وحالته في [`docs/INVENTORY.md`](docs/INVENTORY.md).
+- All 10 pages and all JavaScript files are present and working.
+- The project follows a **Feature-Driven Architecture**: every feature lives under `features/`, shared code in `core/`, and static assets in `assets/`.
+- Latest checks: **no console errors** on any page, no broken images or local files, and no horizontal overflow on mobile.
+- The UI is fully Arabic (RTL); all documentation is in English.
 
-## التشغيل
+## Running the Project
 
-الأفضل تشغيل المشروع عن طريق **Live Server** في VS Code:
+The recommended way is **Live Server** in VS Code:
 
-1. افتح فولدر المشروع في VS Code.
-2. كليك يمين على `index.html` في جذر المشروع → **Open with Live Server**.
-3. المتصفح هيفتح على حاجة زي `http://127.0.0.1:5500/index.html`.
+1. Open the project folder in VS Code.
+2. Right-click `index.html` at the project root → **Open with Live Server**.
+3. The browser opens at something like `http://127.0.0.1:5500/index.html`.
 
-بديل: افتح `index.html` مباشرة في المتصفح. لازم يكون فيه **إنترنت** عشان Bootstrap وBootstrap Icons وخط Cairo جايين من CDN.
+Alternative: open `index.html` directly in the browser. An **internet connection** is required because Bootstrap, Bootstrap Icons, and the Cairo font are loaded from CDNs.
 
-> يفضل دايمًا استخدام Live Server لأن تسجيل الدخول والحماية بيعتمدوا على `localStorage` و`sessionStorage`، وبعض المتصفحات بتتعامل معاهم بشكل مختلف لو الصفحات مفتوحة بـ `file://`.
+> Live Server is preferred because login and page protection rely on `localStorage` and `sessionStorage`, which some browsers restrict on `file://` pages.
 
-## التقنيات
+## Technologies
 
-| التقنية | الاستخدام |
+| Technology | Usage |
 |---|---|
-| HTML5 | هيكل الصفحات |
-| Bootstrap 5.3.3 (RTL) | التخطيط، المكونات، الـ Modals، الـ Carousel |
-| Bootstrap Icons 1.11.3 | الأيقونات |
-| Google Fonts — Cairo | الخط العربي |
-| Vanilla JavaScript (ES6) | كل المنطق والتفاعل |
-| `localStorage` / `sessionStorage` | حفظ الحسابات وبيانات المستخدم |
+| HTML5 | Page structure |
+| Bootstrap 5.3.3 (RTL) | Layout, components, modals, carousel |
+| Bootstrap Icons 1.11.3 | Icons |
+| Google Fonts — Cairo | Arabic font |
+| Vanilla JavaScript (ES6) | All logic and interactivity |
+| `localStorage` / `sessionStorage` | Accounts and user data |
 
-مفيش Build tools، ولا Bundlers، ولا ES Modules، ولا أي مكتبات إضافية.
+No build tools, no bundlers, no ES modules, and no extra libraries.
 
-## الصفحات
+## Pages
 
-| الصفحة | الوصف |
+| Page | Description |
 |---|---|
-| `index.html` | الرئيسية: Carousel، مميزات، عدّاد أرقام، عن الجيم، CTA |
-| `pages/register.html` | حساب جديد + Validation + مؤشر قوة الباسورد + Modal الشروط |
-| `pages/login.html` | تسجيل دخول + "افتكرني" + إظهار الباسورد |
-| `pages/plans.html` | الباقات + جدول مقارنة + أسئلة شائعة + اشتراك (Modal) |
-| `pages/workouts.html` | جدول تمارين الأسبوع بالمستويات + مكتبة التمارين + بحث وفلترة + مفضلة |
-| `pages/trainers.html` | المدربين + حجز سيشن (Modal) |
-| `pages/articles.html` | مقالات + بحث حي + Modal المقال |
-| `pages/bmi.html` | حاسبة BMI + المقياس + الوزن المثالي + السعرات |
-| `pages/contact.html` | بيانات التواصل + فورم رسالة + عداد حروف |
-| `pages/profile.html` | حسابي (محمية): البيانات، الإحصائيات، الباقة، الحجوزات، المفضلة، تعديل البيانات |
+| `index.html` | Home: carousel, features, animated counters, about section, CTA |
+| `pages/register.html` | Sign up + validation + password strength meter + terms modal |
+| `pages/login.html` | Login + "Remember me" + show/hide password |
+| `pages/plans.html` | Membership plans + comparison table + FAQ + subscribe modal |
+| `pages/workouts.html` | Weekly workout schedule by level + exercise library + search/filter + favorites |
+| `pages/trainers.html` | Trainer cards + session booking modal |
+| `pages/articles.html` | Article cards + live search + article modal |
+| `pages/bmi.html` | BMI calculator + scale + ideal weight + calories |
+| `pages/contact.html` | Contact details + message form + character counter |
+| `pages/profile.html` | My account (protected): profile data, stats, plan, bookings, favorites, edit profile |
 
-## ملفات الـ JavaScript
+## JavaScript Files
 
-### المشترك — `core/`
+### Shared — `core/`
 
-- `core/data.js`: المصدر الوحيد للداتا الثابتة — الباقات، المدربين، المقالات، التمارين، العضلات، المستويات، جدول الأسبوع. **أي محتوى جديد يتضاف هنا بس.**
-- `core/auth.js`: `Auth` (تسجيل / دخول / خروج / حماية الصفحات / تحديث المستخدم) + `Validate` + `setFieldState`.
-- `core/ui.js`: الـ Navbar والـ Footer والـ Toast والعدّاد، والدوال المساعدة المشتركة.
+- `core/data.js`: the single source of static data — plans, trainers, articles, exercises, muscles, levels, and the weekly schedule. **All new content goes here only.**
+- `core/auth.js`: `Auth` (register / login / logout / page protection / update user) + `Validate` + `setFieldState`.
+- `core/ui.js`: shared navbar, footer, toast, counters, and common helpers.
 
-### الميزات — `features/`
+### Features — `features/`
 
-| الميزة | الملف | الصفحة |
+| Feature | File | Page |
 |---|---|---|
 | Auth | `features/auth/login.js` | `pages/login.html` |
 | Auth | `features/auth/register.js` | `pages/register.html` |
@@ -72,34 +71,34 @@
 | BMI | `features/bmi/bmi.js` | `pages/bmi.html` |
 | Contact | `features/contact/contact.js` | `pages/contact.html` |
 
-ترتيب التحميل في كل صفحة:
+Script load order on every page:
 
 ```text
 Bootstrap bundle → core/data.js → core/auth.js → core/ui.js → features/[feature]/[page].js
 ```
 
-الصفحات اللي في `pages/` بتستخدم `../` قبل مسارات `core/` و`assets/` و`features/`.
+Pages under `pages/` prefix `core/`, `assets/`, and `features/` paths with `../`.
 
-## الداتا والتخزين
+## Data & Storage
 
-- **الداتا الثابتة** (باقات، مدربين، مقالات، تمارين، جدول) في `core/data.js`، مش في `localStorage`.
-- **بيانات المستخدم** بتتخزن في `localStorage`:
+- **Static data** (plans, trainers, articles, exercises, schedule) lives in `core/data.js`, not in `localStorage`.
+- **User data** is stored in `localStorage`:
 
-| المفتاح | المحتوى |
+| Key | Contents |
 |---|---|
-| `fz_users` | كل الحسابات وبياناتها (`plan`, `bookings`, `favorites`, `workoutLog`) |
-| `fz_current` | إيميل المستخدم الحالي (في `localStorage` لو اختار "افتكرني"، أو `sessionStorage` لو لأ) |
-| `fz_messages` | رسائل فورم التواصل |
-| `fz_level` | مستوى التمارين المختار (مبتدئ / متوسط / محترف) |
-| `fz_redirect` | الصفحة اللي المستخدم كان عايزها قبل تسجيل الدخول |
+| `fz_users` | All accounts and their data (`plan`, `bookings`, `favorites`, `workoutLog`) |
+| `fz_current` | Current user's email (`localStorage` if "Remember me" was checked, otherwise `sessionStorage`) |
+| `fz_messages` | Contact-form messages |
+| `fz_level` | Selected workout level (Beginner / Intermediate / Pro) |
+| `fz_redirect` | The page the user wanted before signing in |
 
-الحسابات بتتحفظ من غير تشفير للباسورد، وده **مناسب لمشروع تعليمي بس**. أي موقع حقيقي لازم يكون ليه Backend وقاعدة بيانات وتشفير للباسورد.
+Passwords are stored in plain text. This is acceptable **for an educational project only**; any real website needs a backend, a database, and password hashing.
 
-## هيكل المشروع
+## Project Structure
 
 ```text
 FitZone/
-├── index.html                     ← نقطة الدخول (في الجذر)
+├── index.html                     ← entry point (project root)
 ├── pages/
 │   ├── login.html
 │   ├── register.html
@@ -114,9 +113,9 @@ FitZone/
 │   ├── css/
 │   │   └── style.css
 │   └── images/
-│       ├── hero/                  (3 صور SVG)
-│       ├── trainers/              (4 صور SVG)
-│       └── exercises/             (15 صورة GIF)
+│       ├── hero/                  (3 SVG images)
+│       ├── trainers/              (4 SVG images)
+│       └── exercises/             (15 GIF images)
 ├── core/
 │   ├── data.js
 │   ├── auth.js
@@ -139,35 +138,28 @@ FitZone/
 │   └── contact/
 │       └── contact.js
 ├── docs/
-│   ├── INVENTORY.md
-│   ├── BUGS.md
-│   ├── README-AR.md
+│   ├── README.md
 │   ├── ARCHITECTURE.md
 │   ├── STRUCTURE.md
-│   ├── TESTING.md
 │   └── HOW-TO-RUN.md
 └── README.md
 ```
 
-## الصور
+## Images
 
-- **التمارين:** كل تمرين ليه GIF بيوضح الحركة في `assets/images/exercises/`. الصور من [Free Exercise DB](https://github.com/yuhonas/free-exercise-db) وهي ملكية عامة (Public Domain).
-- **المدربين والهيرو:** صور مؤقتة (SVG). عشان تغيّرها حط صورك في `assets/images/trainers/` أو `assets/images/hero/` وعدّل مسار `image` في `core/data.js`.
+- **Exercises:** every exercise has a demo GIF under `assets/images/exercises/`. Images come from [Free Exercise DB](https://github.com/yuhonas/free-exercise-db) and are public domain.
+- **Trainers and hero:** temporary SVG images. To replace them, put your images in `assets/images/trainers/` or `assets/images/hero/` and update the `image` path in `core/data.js`.
 
-## التوثيق
+## Documentation
 
-| الملف | المحتوى |
+| File | Contents |
 |---|---|
-| [`docs/README-AR.md`](docs/README-AR.md) | دليل سريع بالعربي: الموقع بيعمل إيه وإزاي تشغّله |
-| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | شرح البنية وتدفق البيانات والمصادقة والتخزين |
-| [`docs/STRUCTURE.md`](docs/STRUCTURE.md) | شجرة الملفات ووظيفة كل ملف |
-| [`docs/TESTING.md`](docs/TESTING.md) | خطة اختبار كل صفحة ونتائج آخر تشغيل |
-| [`docs/HOW-TO-RUN.md`](docs/HOW-TO-RUN.md) | خطوات التشغيل وإعادة ضبط البيانات والمشاكل الشائعة |
-| [`docs/INVENTORY.md`](docs/INVENTORY.md) | سجل كل ملف وحالته ونتائج المراجعة |
-| [`docs/BUGS.md`](docs/BUGS.md) | سجل الأخطاء وخطورتها وحالتها |
+| [`docs/README.md`](docs/README.md) | Quick guide: what the site does and how to run it |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Architecture, data flow, authentication, and storage |
+| [`docs/STRUCTURE.md`](docs/STRUCTURE.md) | File tree and the purpose of each file |
+| [`docs/HOW-TO-RUN.md`](docs/HOW-TO-RUN.md) | Running steps, resetting data, and common issues |
 
-## ملاحظات
+## Notes
 
-- الصفحات المحمية حاليًا: `pages/profile.html` فقط، عن طريق `Auth.requireLogin("profile.html")`.
-- الاشتراك والحجز بيتطلبوا تسجيل دخول. لو المستخدم مش داخل، بيتم تحويله لـ `pages/login.html` وبعد الدخول بيرجع لنفس الصفحة.
-- المشاكل اللي اتصلحت وسجل الاختبار الكامل في [`docs/BUGS.md`](docs/BUGS.md).
+- The only protected page is `pages/profile.html`, via `Auth.requireLogin("profile.html")`.
+- Subscribing and booking require login. If the user is signed out, they are redirected to the login page and returned to the requested page after signing in.
