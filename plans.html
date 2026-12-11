@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitZone | الباقات</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div id="navbar"></div>
+
+  <header class="page-header">
+    <div class="container">
+      <h1>اختار <span class="text-brand">باقتك</span></h1>
+      <p>أسعار تناسب الكل، ومن غير أي رسوم مخفية. كل الباقات بتشمل دخول الجيم في أي وقت.</p>
+    </div>
+  </header>
+
+  <section class="py-5">
+    <div class="container py-3">
+      <div id="currentPlanAlert"></div>
+      <div class="row g-4 justify-content-center" id="plansContainer">
+        <!-- الكروت بتترسم بالـ JS من data.js -->
+      </div>
+
+      <!-- جدول مقارنة -->
+      <div class="mt-5 pt-4">
+        <h3 class="section-title mb-4">مقارنة الباقات</h3>
+        <div class="table-responsive">
+          <table class="table table-dark table-hover text-center align-middle" id="compareTable"></table>
+        </div>
+      </div>
+
+      <!-- أسئلة شائعة -->
+      <div class="mt-5 pt-4">
+        <h3 class="section-title mb-4">أسئلة شائعة</h3>
+        <div class="accordion" id="faq">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#q1">ينفع أجمّد الاشتراك لو سافرت؟</button>
+            </h2>
+            <div id="q1" class="accordion-collapse collapse show" data-bs-parent="#faq">
+              <div class="accordion-body text-secondary">أيوه، باقة المميز تقدر تجمّدها أسبوعين، وباقة VIP لحد شهر كامل.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q2">فيه حصة تجريبية مجانية؟</button>
+            </h2>
+            <div id="q2" class="accordion-collapse collapse" data-bs-parent="#faq">
+              <div class="accordion-body text-secondary">طبعًا، أول يوم مجاني لأي حد، تعالى جرّب قبل ما تشترك.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q3">ممكن أغيّر الباقة بعد ما أشترك؟</button>
+            </h2>
+            <div id="q3" class="accordion-collapse collapse" data-bs-parent="#faq">
+              <div class="accordion-body text-secondary">تقدر ترقّي لباقة أعلى في أي وقت، وبتدفع الفرق بس.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal الاشتراك -->
+  <div class="modal fade" id="subscribeModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form id="subscribeForm" novalidate>
+          <div class="modal-header">
+            <h5 class="modal-title">الاشتراك في باقة <span class="text-brand" id="modalPlanName"></span></h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div class="bg-dark-3 rounded-3 p-3 mb-3 d-flex justify-content-between">
+              <span>الإجمالي</span>
+              <strong class="text-brand fs-5" id="modalPlanPrice"></strong>
+            </div>
+            <div class="mb-3">
+              <label for="startDate" class="form-label">تاريخ البداية</label>
+              <input type="date" class="form-control" id="startDate">
+              <div class="invalid-feedback">اختار تاريخ من النهارده أو بعده</div>
+            </div>
+            <div class="mb-3">
+              <label for="goal" class="form-label">هدفك إيه؟</label>
+              <select class="form-select" id="goal">
+                <option value="">اختار...</option>
+                <option value="خسارة وزن">خسارة وزن</option>
+                <option value="بناء عضلات">بناء عضلات</option>
+                <option value="لياقة عامة">لياقة عامة</option>
+              </select>
+              <div class="invalid-feedback">اختار هدفك</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label d-block">طريقة الدفع</label>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="payment" id="cash" value="كاش في الجيم" checked>
+                <label class="form-check-label" for="cash">كاش في الجيم</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="payment" id="instapay" value="InstaPay">
+                <label class="form-check-label" for="instapay">InstaPay</label>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">إلغاء</button>
+            <button type="submit" class="btn btn-brand">تأكيد الاشتراك</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/plans.js"></script>
+</body>
+</html>

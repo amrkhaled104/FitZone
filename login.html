@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitZone | تسجيل الدخول</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div id="navbar"></div>
+
+  <section class="auth-wrapper py-5">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-5">
+          <div class="auth-card p-4 p-md-5 shadow">
+            <div class="text-center mb-4">
+              <div class="icon-circle mb-3"><i class="bi bi-box-arrow-in-left"></i></div>
+              <h2>أهلًا بيك تاني 👋</h2>
+              <p class="text-secondary">سجّل دخولك وكمّل تمرينك</p>
+            </div>
+
+            <div id="formAlert"></div>
+
+            <form id="loginForm" novalidate>
+              <div class="mb-3">
+                <label for="email" class="form-label">الإيميل</label>
+                <div class="input-group has-validation">
+                  <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                  <input type="email" class="form-control" id="email" placeholder="example@mail.com" dir="ltr">
+                  <div class="invalid-feedback">اكتب إيميل صحيح</div>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="password" class="form-label">الباسورد</label>
+                <div class="input-group has-validation">
+                  <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                  <input type="password" class="form-control" id="password" placeholder="••••••••" dir="ltr">
+                  <button class="btn btn-outline-secondary" type="button" id="togglePass"><i class="bi bi-eye"></i></button>
+                  <div class="invalid-feedback">اكتب الباسورد</div>
+                </div>
+              </div>
+
+              <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="remember">
+                  <label class="form-check-label" for="remember">افتكرني</label>
+                </div>
+                <a href="#" class="text-brand small" id="forgotLink">نسيت الباسورد؟</a>
+              </div>
+
+              <button type="submit" class="btn btn-brand w-100 py-2 fs-5">دخول</button>
+            </form>
+
+            <p class="text-center mt-4 mb-0 text-secondary">
+              معندكش حساب؟ <a href="register.html" class="text-brand fw-bold">اعمل حساب جديد</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

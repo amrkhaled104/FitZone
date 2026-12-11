@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitZone | المدربين</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div id="navbar"></div>
+
+  <header class="page-header">
+    <div class="container">
+      <h1>فريق <span class="text-brand">المدربين</span></h1>
+      <p>احجز سيشن خاصة مع المدرب اللي يناسب هدفك، وهو هيعملّك برنامج مخصوص ليك.</p>
+    </div>
+  </header>
+
+  <section class="py-5">
+    <div class="container">
+      <div class="row g-4" id="trainersGrid"></div>
+    </div>
+  </section>
+
+  <!-- Modal الحجز -->
+  <div class="modal fade" id="bookingModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form id="bookingForm" novalidate>
+          <div class="modal-header">
+            <h5 class="modal-title">حجز سيشن مع <span class="text-brand" id="bookTrainerName"></span></h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="bookDate" class="form-label">اليوم</label>
+              <input type="date" class="form-control" id="bookDate">
+              <div class="invalid-feedback">اختار يوم من النهارده لحد شهر قدام</div>
+            </div>
+            <div class="mb-3">
+              <label for="bookTime" class="form-label">الميعاد</label>
+              <select class="form-select" id="bookTime">
+                <option value="">اختار الميعاد...</option>
+                <option>8:00 صباحًا</option>
+                <option>10:00 صباحًا</option>
+                <option>12:00 ظهرًا</option>
+                <option>4:00 عصرًا</option>
+                <option>6:00 مساءً</option>
+                <option>8:00 مساءً</option>
+              </select>
+              <div class="invalid-feedback" id="timeFeedback">اختار الميعاد</div>
+            </div>
+            <div class="mb-3">
+              <label for="bookNotes" class="form-label">ملاحظات <small class="text-secondary">(اختياري)</small></label>
+              <textarea class="form-control" id="bookNotes" rows="3" maxlength="200" placeholder="مثلًا: عندي إصابة قديمة في الركبة"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">إلغاء</button>
+            <button type="submit" class="btn btn-brand">تأكيد الحجز</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/trainers.js"></script>
+</body>
+</html>

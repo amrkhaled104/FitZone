@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitZone | المقالات</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div id="navbar"></div>
+
+  <header class="page-header">
+    <div class="container">
+      <h1>مقالات <span class="text-brand">ونصايح</span></h1>
+      <p>معلومات بسيطة ومفيدة عن التمرين والأكل والصحة، مكتوبة بلغة سهلة.</p>
+    </div>
+  </header>
+
+  <section class="py-5">
+    <div class="container">
+      <div class="row justify-content-center mb-4">
+        <div class="col-md-6">
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+            <input type="text" class="form-control" id="searchArticle" placeholder="دوّر على مقال...">
+          </div>
+        </div>
+      </div>
+      <div class="row g-4" id="articlesGrid"></div>
+      <p class="text-center text-secondary d-none mt-4" id="noArticles">مفيش مقالات بالكلمة دي</p>
+    </div>
+  </section>
+
+  <!-- Modal المقال -->
+  <div class="modal fade" id="articleModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <span class="badge mb-2" id="artModalCat" style="background: rgba(255,94,20,.15); color: var(--brand);"></span>
+            <h4 class="modal-title" id="artModalTitle"></h4>
+            <small class="text-secondary" id="artModalDate"></small>
+          </div>
+          <button type="button" class="btn-close align-self-start" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body article-body" id="artModalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/articles.js"></script>
+</body>
+</html>
