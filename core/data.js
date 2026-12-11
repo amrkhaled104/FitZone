@@ -42,13 +42,13 @@ const PLANS = [
 
 // ---------- المدربين ----------
 const TRAINERS = [
-  { id: 1, name: "كابتن عمر خالد", specialty: "كمال أجسام", image: "images/trainers/trainer1.svg", experience: 8,
+  { id: 1, name: "كابتن عمر خالد", specialty: "كمال أجسام", image: "../assets/images/trainers/trainer1.svg", experience: 8,
     bio: "بطل الجمهورية في كمال الأجسام سابقًا، متخصص في بناء العضلات وزيادة القوة." },
-  { id: 2, name: "كابتن سارة أحمد", specialty: "يوجا ومرونة", image: "images/trainers/trainer2.svg", experience: 6,
+  { id: 2, name: "كابتن سارة أحمد", specialty: "يوجا ومرونة", image: "../assets/images/trainers/trainer2.svg", experience: 6,
     bio: "مدربة يوجا معتمدة دوليًا، بتساعدك تحسّن مرونتك وتقلل التوتر." },
-  { id: 3, name: "كابتن محمود علي", specialty: "كروس فيت", image: "images/trainers/trainer3.svg", experience: 5,
+  { id: 3, name: "كابتن محمود علي", specialty: "كروس فيت", image: "../assets/images/trainers/trainer3.svg", experience: 5,
     bio: "متخصص في تمارين الكروس فيت والتحمل العالي وحرق الدهون." },
-  { id: 4, name: "كابتن نور حسن", specialty: "كارديو وتخسيس", image: "images/trainers/trainer4.svg", experience: 7,
+  { id: 4, name: "كابتن نور حسن", specialty: "كارديو وتخسيس", image: "../assets/images/trainers/trainer4.svg", experience: 7,
     bio: "خبرة 7 سنين في برامج التخسيس وتمارين الكارديو مع متابعة غذائية." }
 ];
 
@@ -129,56 +129,56 @@ const LEVELS = {
 };
 
 // ---------- التمارين ----------
-// كل تمرين ليه GIF بيوضح الحركة في images/exercises
+// كل تمرين ليه GIF بيوضح الحركة في assets/images/exercises
 // الصور من Free Exercise DB (ملكية عامة - Public Domain)
 // amount (اختياري): لو التمرين بالوقت مش بالعدّات
 const EXERCISES = [
   { id: "bench-press", name: "Bench Press", nameAr: "بنش برس", muscle: "chest",
-    image: "images/exercises/bench-press.gif",
+    image: "../assets/images/exercises/bench-press.gif",
     tip: "متقوّسش ضهرك جامد، وخلّي حد يسندلك لو بتشيل وزن تقيل." },
   { id: "push-ups", name: "Push Ups", nameAr: "ضغط", muscle: "chest",
-    image: "images/exercises/push-ups.gif",
+    image: "../assets/images/exercises/push-ups.gif",
     tip: "لو صعب عليك، ابدأ على ركبك لحد ما تقوى." },
   { id: "dips", name: "Dips", nameAr: "متوازي", muscle: "arms",
-    image: "images/exercises/dips.gif",
+    image: "../assets/images/exercises/dips.gif",
     tip: "خلّي جسمك مفرود لو عايز تركّز على التراي، ومايل لقدام لو عايز تركّز على الصدر." },
   { id: "pull-ups", name: "Pull Ups", nameAr: "عقلة", muscle: "back",
-    image: "images/exercises/pull-ups.gif",
+    image: "../assets/images/exercises/pull-ups.gif",
     tip: "لو مش قادر تعمل ولا عدّة، استخدم جهاز Assisted Pull Up أو أستك مساعد." },
   { id: "barbell-row", name: "Barbell Row", nameAr: "سحب بالبار", muscle: "back",
-    image: "images/exercises/barbell-row.gif",
+    image: "../assets/images/exercises/barbell-row.gif",
     tip: "ضهرك لازم يفضل مفرود طول الوقت، متقوّسهوش." },
   { id: "biceps-curl", name: "Biceps Curl", nameAr: "باي بالدمبل", muscle: "arms",
-    image: "images/exercises/biceps-curl.gif",
+    image: "../assets/images/exercises/biceps-curl.gif",
     tip: "متمرجحش جسمك عشان ترفع الوزن، ده معناه إن الوزن تقيل عليك." },
   { id: "squat", name: "Squat", nameAr: "سكوات", muscle: "legs",
-    image: "images/exercises/squat.gif",
+    image: "../assets/images/exercises/squat.gif",
     tip: "ركبتك متدخلش لجوه، وخليها في نفس اتجاه صوابعك." },
   { id: "lunges", name: "Lunges", nameAr: "طعن", muscle: "legs",
-    image: "images/exercises/lunges.gif",
+    image: "../assets/images/exercises/lunges.gif",
     tip: "الركبة اللي قدام متعدّيش صوابع رجلك." },
   { id: "leg-press", name: "Leg Press", nameAr: "دفع رجل", muscle: "legs",
-    image: "images/exercises/leg-press.gif",
+    image: "../assets/images/exercises/leg-press.gif",
     tip: "أوعى تقفل ركبتك على الآخر وانت فوق، ده خطر عليها." },
   { id: "shoulder-press", name: "Shoulder Press", nameAr: "ضغط أكتاف", muscle: "shoulders",
-    image: "images/exercises/shoulder-press.gif",
+    image: "../assets/images/exercises/shoulder-press.gif",
     tip: "شد عضلات بطنك عشان تحمي أسفل ضهرك." },
   { id: "lateral-raise", name: "Lateral Raise", nameAr: "رفرفة جانبي", muscle: "shoulders",
-    image: "images/exercises/lateral-raise.gif",
+    image: "../assets/images/exercises/lateral-raise.gif",
     tip: "استخدم وزن خفيف، التمرين ده بيعتمد على التحكم مش الوزن." },
   { id: "plank", name: "Plank", nameAr: "بلانك", muscle: "abs",
-    image: "images/exercises/plank.gif",
+    image: "../assets/images/exercises/plank.gif",
     amount: { beginner: "3 × 30 ثانية", intermediate: "3 × 45 ثانية", advanced: "4 × 60 ثانية" },
     tip: "متنزّلش وسطك ومترفعهوش، خليه على خط واحد." },
   { id: "crunches", name: "Crunches", nameAr: "كرانش", muscle: "abs",
-    image: "images/exercises/crunches.gif",
+    image: "../assets/images/exercises/crunches.gif",
     tip: "متشدّش راسك بإيدك، الحركة كلها من البطن." },
   { id: "running", name: "Running", nameAr: "جري", muscle: "cardio",
-    image: "images/exercises/running.gif",
+    image: "../assets/images/exercises/running.gif",
     amount: { beginner: "15 دقيقة", intermediate: "25 دقيقة", advanced: "35 دقيقة" },
     tip: "اختار جزمة جري مريحة، واشرب مية كفاية." },
   { id: "jump-rope", name: "Jump Rope", nameAr: "نط الحبل", muscle: "cardio",
-    image: "images/exercises/jump-rope.gif",
+    image: "../assets/images/exercises/jump-rope.gif",
     amount: { beginner: "5 × 30 ثانية", intermediate: "5 × 60 ثانية", advanced: "8 × 60 ثانية" },
     tip: "ابدأ على أرض مش ناشفة قوي عشان ركبك." }
 ];

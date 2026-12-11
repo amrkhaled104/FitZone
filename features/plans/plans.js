@@ -38,8 +38,18 @@ document.addEventListener("DOMContentLoaded", () => {
     // تنبيه لو عنده باقة شغالة
     const alertBox = document.getElementById("currentPlanAlert");
     if (activePlan) {
+      const notStarted = activePlan.start > todayISO();
       const left = daysBetween(todayISO(), activePlan.end);
-      alertBox.innerHTML = `
+      const daysToStart = daysBetween(todayISO(), activePlan.start);
+
+      alertBox.innerHTML = notStarted
+        ? `
+        <div class="alert alert-info mb-4">
+          <i class="bi bi-info-circle"></i> اشتراكك في باقة <strong>${activePlan.name}</strong> هيبدأ يوم
+          <strong>${formatDate(activePlan.start)}</strong> (بعد <strong>${daysToStart}</strong> يوم).
+          لو اشتركت في باقة تانية هتبدّل الحالية.
+        </div>`
+        : `
         <div class="alert alert-info mb-4">
           <i class="bi bi-info-circle"></i> انت مشترك في باقة <strong>${activePlan.name}</strong> وفاضلك <strong>${left}</strong> يوم.
           لو اشتركت في باقة تانية هتبدّل الحالية.

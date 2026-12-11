@@ -37,7 +37,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const total = daysBetween(p.start, p.end);
       const notStarted = p.start > todayISO();
       const left = Math.max(0, daysBetween(todayISO(), p.end));
-      const expired = left === 0;
+      const expired = p.end < todayISO();
       const used = notStarted ? 0 : Math.min(100, Math.round(((total - left) / total) * 100));
 
       planBox.innerHTML = `
@@ -60,7 +60,11 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
         <p class="mb-0">${expired
           ? 'الاشتراك خلص. <a href="plans.html" class="text-brand">جدّد دلوقتي</a>'
-          : `فاضلك <strong class="text-brand">${left}</strong> يوم`}</p>`;
+          : notStarted
+            ? `هيبدأ بعد <strong class="text-brand">${Math.max(0, daysBetween(todayISO(), p.start))}</strong> يوم (${formatDate(p.start)})`
+            : left === 0
+              ? 'النهارده آخر يوم في اشتراكك 💪'
+              : `فاضلك <strong class="text-brand">${left}</strong> يوم`}</p>`;
     }
 
     // ---------- الحجوزات ----------

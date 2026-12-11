@@ -1,5 +1,5 @@
 // =====================================================
-// main.js — حاجات مشتركة في كل الصفحات:
+// ui.js — حاجات مشتركة في كل الصفحات:
 // Navbar + Footer + Toast + العدّاد + دوال مساعدة
 // =====================================================
 
@@ -12,6 +12,14 @@ const NAV_LINKS = [
   { href: "bmi.html",      label: "حاسبة BMI" },
   { href: "contact.html",  label: "تواصل معانا" }
 ];
+
+// الصفحات الداخلية في مجلد pages، والرئيسية في الجذر
+const PAGES_DIR = window.location.pathname.includes("/pages/");
+
+function pageHref(file) {
+  if (file === "index.html") return PAGES_DIR ? "../index.html" : "index.html";
+  return PAGES_DIR ? file : "pages/" + file;
+}
 
 function currentPage() {
   return window.location.pathname.split("/").pop() || "index.html";
@@ -27,7 +35,7 @@ function renderNavbar() {
 
   const links = NAV_LINKS.map(l => `
     <li class="nav-item">
-      <a class="nav-link ${page === l.href ? "active" : ""}" href="${l.href}">${l.label}</a>
+      <a class="nav-link ${page === l.href ? "active" : ""}" href="${pageHref(l.href)}">${l.label}</a>
     </li>`).join("");
 
   // الجزء الشمال بيتغير حسب المستخدم داخل ولا لأ
@@ -38,19 +46,19 @@ function renderNavbar() {
           <i class="bi bi-person-circle"></i> أهلًا يا ${escapeHTML(user.name.split(" ")[0])}
         </button>
         <ul class="dropdown-menu dropdown-menu-end">
-          <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person"></i> حسابي</a></li>
+          <li><a class="dropdown-item" href="${pageHref("profile.html")}"><i class="bi bi-person"></i> حسابي</a></li>
           <li><hr class="dropdown-divider"></li>
           <li><button class="dropdown-item text-danger" id="logoutBtn"><i class="bi bi-box-arrow-left"></i> تسجيل خروج</button></li>
         </ul>
       </div>`
     : `
-      <a href="login.html" class="btn btn-outline-light">دخول</a>
-      <a href="register.html" class="btn btn-brand">حساب جديد</a>`;
+      <a href="${pageHref("login.html")}" class="btn btn-outline-light">دخول</a>
+      <a href="${pageHref("register.html")}" class="btn btn-brand">حساب جديد</a>`;
 
   box.innerHTML = `
     <nav class="navbar navbar-expand-lg fixed-top navbar-fz">
       <div class="container">
-        <a class="navbar-brand brand-logo" href="index.html">
+        <a class="navbar-brand brand-logo" href="${pageHref("index.html")}">
           <i class="bi bi-lightning-charge-fill"></i> FIT<span>ZONE</span>
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
@@ -83,7 +91,7 @@ function renderFooter() {
           <div class="col-md-4">
             <h5 class="mb-3">روابط سريعة</h5>
             <ul class="list-unstyled footer-links">
-              ${NAV_LINKS.slice(0, 5).map(l => `<li><a href="${l.href}">${l.label}</a></li>`).join("")}
+              ${NAV_LINKS.slice(0, 5).map(l => `<li><a href="${pageHref(l.href)}">${l.label}</a></li>`).join("")}
             </ul>
           </div>
           <div class="col-md-4">

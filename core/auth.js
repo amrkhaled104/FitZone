@@ -3,6 +3,11 @@
 // الداتا متخزنة في localStorage (للتعلّم بس، مش لموقع حقيقي)
 // =====================================================
 
+// مسار صفحات الدخول/البروفايل حسب مكان الصفحة الحالية
+function authPagePath(file) {
+  return window.location.pathname.includes("/pages/") ? file : "pages/" + file;
+}
+
 const Auth = {
   USERS_KEY: "fz_users",
   CURRENT_KEY: "fz_current",
@@ -30,7 +35,16 @@ const Auth = {
   currentUser() {
     const email = this.getCurrentEmail();
     if (!email) return null;
-    return this.getUsers().find(u => u.email === email) || null;
+    const user = this.getUsers().find(u => u.email === email) || null;
+    if (!user) return null;
+
+    // تطبيع الحسابات القديمة اللي ناقصةها حقول جديدة
+    user.plan = user.plan || null;
+    user.bookings = Array.isArray(user.bookings) ? user.bookings : [];
+    user.favorites = Array.isArray(user.favorites) ? user.favorites : [];
+    user.workoutLog = Array.isArray(user.workoutLog) ? user.workoutLog : [];
+
+    return user;
   },
 
   isLoggedIn() {
@@ -95,7 +109,7 @@ const Auth = {
   logout() {
     localStorage.removeItem(this.CURRENT_KEY);
     sessionStorage.removeItem(this.CURRENT_KEY);
-    window.location.href = "login.html";
+    window.location.href = authPagePath("login.html");
   },
 
   // حماية الصفحة: لو مش عامل لوجين يروح لصفحة الدخول
@@ -104,7 +118,7 @@ const Auth = {
     if (!this.isLoggedIn()) {
       const page = redirectBack || window.location.pathname.split("/").pop() || "index.html";
       sessionStorage.setItem("fz_redirect", page);
-      window.location.href = "login.html";
+      window.location.href = authPagePath("login.html");
       return false;
     }
     return true;
@@ -113,7 +127,7 @@ const Auth = {
   // لو المستخدم داخل أصلًا، ميفتحش صفحة login أو register
   redirectIfLoggedIn() {
     if (this.isLoggedIn()) {
-      window.location.href = "profile.html";
+      window.location.href = authPagePath("profile.html");
     }
   }
 };
