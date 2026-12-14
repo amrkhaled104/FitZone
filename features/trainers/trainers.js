@@ -1,7 +1,3 @@
-// =====================================================
-// trainers.js — صفحة المدربين وحجز السيشنات
-// =====================================================
-
 document.addEventListener("DOMContentLoaded", () => {
   const grid = document.getElementById("trainersGrid");
   const modal = new bootstrap.Modal(document.getElementById("bookingModal"));
@@ -10,7 +6,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const bookTime = document.getElementById("bookTime");
   let selectedTrainer = null;
 
-  grid.innerHTML = TRAINERS.map(t => `
+  grid.innerHTML = TRAINERS.map(
+    (t) => `
     <div class="col-sm-6 col-lg-3">
       <div class="card-fz">
         <img src="${t.image}" class="trainer-img" alt="${t.name}">
@@ -22,40 +19,50 @@ document.addEventListener("DOMContentLoaded", () => {
           <button class="btn btn-brand w-100 book-btn" data-id="${t.id}"><i class="bi bi-calendar-plus"></i> احجز سيشن خاصة</button>
         </div>
       </div>
-    </div>`).join("");
+    </div>`,
+  ).join("");
 
-  grid.addEventListener("click", e => {
+  grid.addEventListener("click", (e) => {
     const btn = e.target.closest(".book-btn");
     if (!btn) return;
 
-    if (!Auth.isLoggedIn()) {
+    if (!Auth.getCurrentUser()) {
       showToast("سجّل دخول الأول عشان تحجز", "warning");
-      setTimeout(() => Auth.requireLogin("trainers.html"), 1200);
+      setTimeout(() => (window.location.href = "login.html"), 1200);
       return;
     }
 
-    selectedTrainer = TRAINERS.find(t => t.id === +btn.dataset.id);
-    document.getElementById("bookTrainerName").textContent = selectedTrainer.name;
+    selectedTrainer = TRAINERS.find((t) => t.id === +btn.dataset.id);
+    document.getElementById("bookTrainerName").textContent =
+      selectedTrainer.name;
     form.reset();
-    form.querySelectorAll(".is-invalid, .is-valid").forEach(el => el.classList.remove("is-invalid", "is-valid"));
+    form
+      .querySelectorAll(".is-invalid, .is-valid")
+      .forEach((el) => el.classList.remove("is-invalid", "is-valid"));
     bookDate.min = todayISO();
     bookDate.max = addMonths(todayISO(), 1);
     modal.show();
   });
 
-  form.addEventListener("submit", e => {
+  form.addEventListener("submit", (e) => {
     e.preventDefault();
 
-    const dateOk = setFieldState(bookDate, bookDate.value >= todayISO() && bookDate.value <= addMonths(todayISO(), 1));
+    const dateOk = setFieldState(
+      bookDate,
+      bookDate.value >= todayISO() &&
+        bookDate.value <= addMonths(todayISO(), 1),
+    );
     const timeFeedback = document.getElementById("timeFeedback");
     timeFeedback.textContent = "اختار الميعاد";
     let timeOk = setFieldState(bookTime, bookTime.value !== "");
     if (!dateOk || !timeOk) return;
 
-    const user = Auth.currentUser();
+    const user = Auth.getCurrentUser();
 
     // ميحجزش نفس الميعاد مرتين
-    const duplicate = user.bookings.some(b => b.date === bookDate.value && b.time === bookTime.value);
+    const duplicate = user.bookings.some(
+      (b) => b.date === bookDate.value && b.time === bookTime.value,
+    );
     if (duplicate) {
       timeFeedback.textContent = "عندك حجز تاني في نفس الميعاد ده";
       setFieldState(bookTime, false);
@@ -68,11 +75,13 @@ document.addEventListener("DOMContentLoaded", () => {
       specialty: selectedTrainer.specialty,
       date: bookDate.value,
       time: bookTime.value,
-      notes: document.getElementById("bookNotes").value.trim()
+      notes: document.getElementById("bookNotes").value.trim(),
     });
-    Auth.updateUser(user);
+    saveUser(user);
 
     modal.hide();
-    showToast(`تم الحجز مع ${selectedTrainer.name} يوم ${formatDate(bookDate.value)} ✅`);
+    showToast(
+      `تم الحجز مع ${selectedTrainer.name} يوم ${formatDate(bookDate.value)} ✅`,
+    );
   });
 });
