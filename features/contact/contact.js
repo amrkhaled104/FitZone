@@ -1,6 +1,3 @@
-// =====================================================
-// contact.js — فورم تواصل معانا
-// =====================================================
 
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("contactForm");
@@ -10,8 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const message = document.getElementById("cMessage");
   const msgFeedback = document.getElementById("msgFeedback");
 
-  // لو داخل، نملا الاسم والإيميل لوحدهم
-  const user = Auth.currentUser();
+  const user = Auth.getCurrentUser();
   if (user) {
     name.value = user.name;
     email.value = user.email;
@@ -35,7 +31,6 @@ document.addEventListener("DOMContentLoaded", () => {
     ].every(Boolean);
     if (!ok) return;
 
-    // نحفظ الرسالة في localStorage
     const messages = JSON.parse(localStorage.getItem("fz_messages") || "[]");
     messages.push({
       name: name.value.trim(),
