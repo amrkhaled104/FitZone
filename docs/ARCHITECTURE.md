@@ -20,7 +20,7 @@ HTML (structure)  +  Bootstrap (UI)  +  Vanilla JS (behavior)
                               │
                               ├── core/data.js    → static content
                               ├── core/auth.js    → users & protection
-                              ├── core/ui.js      → shared UI (navbar/footer/toast)
+                              ├── core/ui.js      → shared UI (navbar/toast)
                               └── features/*/*.js → page-specific behavior
 ```
 
@@ -72,12 +72,11 @@ Validation helpers:
 Responsible for:
 
 - Rendering the **navbar** into `#navbar` based on auth state.
-- Rendering the **footer** into `#footer`.
 - `showToast(message, type)` — quick notifications.
 - `initCounters()` — home-page number counters.
 - Helpers: `escapeHTML`, `formatDate`, `todayISO`, `addMonths`, `daysBetween`.
-- Boots the navbar, footer, and counters on `DOMContentLoaded`.
-- Adjusts navbar/footer links automatically depending on whether the page is at the root (`index.html`) or in `pages/`.
+- Boots the navbar and counters on `DOMContentLoaded`.
+- Adjusts navbar links automatically depending on whether the page is at the root (`index.html`) or in `pages/`.
 
 ### 2.4 Feature files — per-page behavior
 
@@ -92,7 +91,7 @@ Each page has exactly one file inside its feature folder:
 | `features/workouts/workouts.js` | Schedule + levels + library + favorites |
 | `features/trainers/trainers.js` | Trainer cards + booking |
 | `features/articles/articles.js` | Article cards + search + modal |
-| `features/bmi/bmi.js` | Calculation + scale + advice |
+| `features/bmi/bmi.js` | Calculation + advice |
 | `features/contact/contact.js` | Contact form + character counter |
 
 **There is deliberately no shared `utils.js`.** A truly shared function belongs in `core/ui.js` or `core/auth.js`; anything page-specific stays in its own feature file.

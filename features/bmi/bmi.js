@@ -1,7 +1,3 @@
-// =====================================================
-// bmi.js — حاسبة مؤشر كتلة الجسم
-// =====================================================
-
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("bmiForm");
   const age = document.getElementById("age");
@@ -63,10 +59,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const advice = document.getElementById("bmiAdvice");
     advice.className = `alert alert-${cat.color} mt-4 text-start mb-0`;
     advice.innerHTML = `<i class="bi bi-lightbulb"></i> <strong>نصيحتنا:</strong> ${cat.advice}`;
-
-    // مكان المؤشر على الشريط (من 15 لـ 40)
-    const percent = Math.min(Math.max((bmi - 15) / 25, 0), 1) * 100;
-    document.getElementById("bmiPointer").style.right = `calc(${percent}% - 2px)`;
   });
 
   form.addEventListener("reset", () => {
