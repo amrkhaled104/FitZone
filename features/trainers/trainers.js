@@ -59,7 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const user = Auth.getCurrentUser();
 
-    // ميحجزش نفس الميعاد مرتين
+    
     const duplicate = user.bookings.some(
       (b) => b.date === bookDate.value && b.time === bookTime.value,
     );

@@ -38,11 +38,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const bmi = w / (h * h);
     const cat = CATEGORIES.find(c => bmi < c.max);
 
-    // الوزن المثالي = BMI من 18.5 لـ 24.9
+    
     const minIdeal = (18.5 * h * h).toFixed(1);
     const maxIdeal = (24.9 * h * h).toFixed(1);
 
-    // السعرات (معادلة Mifflin-St Jeor × نشاط متوسط 1.55)
+    
     const bmr = 10 * w + 6.25 * h * 100 - 5 * a + (gender === "male" ? 5 : -161);
     const calories = Math.round(bmr * 1.55);
 

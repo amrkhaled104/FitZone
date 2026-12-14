@@ -1,6 +1,6 @@
-// =====================================================
-// workouts.js — جدول التمارين ومكتبة الصور
-// =====================================================
+
+
+
 
 document.addEventListener("DOMContentLoaded", () => {
   let currentLevel = localStorage.getItem("fz_level") || "beginner";
@@ -8,9 +8,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const todayIndex = new Date().getDay();
   const exModal = new bootstrap.Modal(document.getElementById("exerciseModal"));
 
-  // ---------- جدول الأسبوع ----------
+  
   function renderSchedule() {
-    const user = Auth.currentUser();
+    const user = Auth.getCurrentUser();
     const doneToday = user && user.workoutLog.includes(todayISO());
 
     document.getElementById("scheduleBody").innerHTML = SCHEDULE.map(day => {
@@ -40,13 +40,13 @@ document.addEventListener("DOMContentLoaded", () => {
         </tr>`;
     }).join("");
 
-    // معلومات المستوى
+    
     const lvl = LEVELS[currentLevel];
     document.getElementById("levelInfo").innerHTML = `
       <i class="bi bi-info-circle-fill text-brand fs-5"></i>
       <span>مستوى <strong>${lvl.label}</strong>: ${lvl.sets} لكل تمرين، والراحة بين الجولات ${lvl.rest}.</span>`;
 
-    // كارت تمرين النهارده
+    
     const today = SCHEDULE.find(d => d.day === todayIndex);
     document.getElementById("todayFocus").textContent = today.exercises.length ? today.focus : "راحة 😴";
     const btn = document.getElementById("markDoneBtn");
@@ -66,7 +66,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // تغيير المستوى
+  
   document.getElementById("levelBtns").addEventListener("click", e => {
     const btn = e.target.closest("[data-level]");
     if (!btn) return;
@@ -77,23 +77,23 @@ document.addEventListener("DOMContentLoaded", () => {
     renderExercises();
   });
 
-  // تسجيل تمرين النهارده
+  
   document.getElementById("markDoneBtn").addEventListener("click", () => {
-    if (!Auth.isLoggedIn()) {
+    if (!Auth.getCurrentUser()) {
       showToast("سجّل دخول الأول عشان نسجّلك التمرين", "warning");
-      setTimeout(() => Auth.requireLogin("workouts.html"), 1200);
+      setTimeout(() => (window.location.href = "login.html"), 1200);
       return;
     }
-    const user = Auth.currentUser();
+    const user = Auth.getCurrentUser();
     if (!user.workoutLog.includes(todayISO())) {
       user.workoutLog.push(todayISO());
-      Auth.updateUser(user);
+      saveUser(user);
     }
     showToast("برافو! اتسجّل تمرين النهارده 💪");
     renderSchedule();
   });
 
-  // ---------- أزرار فلترة العضلات ----------
+  
   document.getElementById("muscleFilters").innerHTML = Object.entries(MUSCLES).map(([key, m]) => `
     <button class="btn btn-outline-brand ${key === "all" ? "active" : ""}" data-muscle="${key}">
       <i class="bi ${m.icon}"></i> ${m.label}
@@ -109,10 +109,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("searchExercise").addEventListener("input", renderExercises);
 
-  // ---------- كروت التمارين ----------
+  
   function renderExercises() {
     const search = document.getElementById("searchExercise").value.trim().toLowerCase();
-    const user = Auth.currentUser();
+    const user = Auth.getCurrentUser();
     const favorites = user ? user.favorites : [];
 
     const list = EXERCISES.filter(ex =>
@@ -147,7 +147,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }).join("");
   }
 
-  // ---------- فتح شرح التمرين ----------
+  
   function openExercise(id) {
     const ex = getExercise(id);
     document.getElementById("exModalTitle").innerHTML = `${ex.nameAr} <small class="text-secondary" dir="ltr">(${ex.name})</small>`;
@@ -160,24 +160,24 @@ document.addEventListener("DOMContentLoaded", () => {
     exModal.show();
   }
 
-  // الضغط على تمرين من الجدول
+  
   document.getElementById("scheduleBody").addEventListener("click", e => {
     const chip = e.target.closest(".exercise-chip");
     if (chip) openExercise(chip.dataset.id);
   });
 
-  // الضغط على كارت (تفاصيل أو مفضلة)
+  
   document.getElementById("exercisesGrid").addEventListener("click", e => {
     const detailsBtn = e.target.closest("[data-details]");
     if (detailsBtn) return openExercise(detailsBtn.dataset.details);
 
     const favBtn = e.target.closest("[data-fav]");
     if (favBtn) {
-      if (!Auth.isLoggedIn()) {
+      if (!Auth.getCurrentUser()) {
         showToast("سجّل دخول عشان تحفظ تمارينك المفضلة", "warning");
         return;
       }
-      const user = Auth.currentUser();
+      const user = Auth.getCurrentUser();
       const id = favBtn.dataset.fav;
       if (user.favorites.includes(id)) {
         user.favorites = user.favorites.filter(f => f !== id);
@@ -186,12 +186,12 @@ document.addEventListener("DOMContentLoaded", () => {
         user.favorites.push(id);
         showToast("اتضاف للمفضلة ⭐ هتلاقيه في حسابك");
       }
-      Auth.updateUser(user);
+      saveUser(user);
       renderExercises();
     }
   });
 
-  // تفعيل زرار المستوى المحفوظ
+  
   document.querySelectorAll("#levelBtns .btn").forEach(b => b.classList.toggle("active", b.dataset.level === currentLevel));
 
   renderSchedule();

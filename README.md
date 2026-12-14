@@ -55,7 +55,7 @@ No build tools, no bundlers, no ES modules, and no extra libraries.
 
 - `core/data.js`: the single source of static data — plans, trainers, articles, exercises, muscles, levels, and the weekly schedule. **All new content goes here only.**
 - `core/auth.js`: `Auth` (register / login / logout / page protection / update user) + `Validate` + `setFieldState`.
-- `core/ui.js`: shared navbar, footer, toast, counters, and common helpers.
+- `core/ui.js`: shared navbar, toast, counters, and common helpers.
 
 ### Features — `features/`
 

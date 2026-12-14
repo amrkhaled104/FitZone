@@ -1,16 +1,16 @@
-// =====================================================
-// profile.js — صفحة حسابي (محمية)
-// =====================================================
+
+
+
 
 document.addEventListener("DOMContentLoaded", () => {
-  if (!Auth.isLoggedIn()) return;
+  if (!Auth.getCurrentUser()) return;
 
   const editModal = new bootstrap.Modal(document.getElementById("editModal"));
 
   function render() {
-    const user = Auth.currentUser();
+    const user = Auth.getCurrentUser();
 
-    // ---------- البيانات الأساسية ----------
+    
     document.getElementById("avatar").textContent = user.name.trim().charAt(0).toUpperCase();
     document.getElementById("pName").textContent = user.name;
     document.getElementById("pJoined").textContent = `عضو من ${formatDate(user.joinedAt)}`;
@@ -18,13 +18,13 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("pPhone").textContent = user.phone;
     document.getElementById("pGender").textContent = user.gender === "male" ? "ذكر" : "أنثى";
 
-    // ---------- الإحصائيات ----------
+    
     const upcoming = user.bookings.filter(b => b.date >= todayISO());
     document.getElementById("statWorkouts").textContent = user.workoutLog.length;
     document.getElementById("statBookings").textContent = upcoming.length;
     document.getElementById("statFavs").textContent = user.favorites.length;
 
-    // ---------- الباقة ----------
+    
     const planBox = document.getElementById("planBox");
     if (!user.plan) {
       planBox.innerHTML = `
@@ -67,7 +67,7 @@ document.addEventListener("DOMContentLoaded", () => {
               : `فاضلك <strong class="text-brand">${left}</strong> يوم`}</p>`;
     }
 
-    // ---------- الحجوزات ----------
+    
     const bookingsBox = document.getElementById("bookingsBox");
     if (!user.bookings.length) {
       bookingsBox.innerHTML = `<p class="text-secondary mb-0">مفيش حجوزات. <a href="trainers.html" class="text-brand">احجز سيشن</a></p>`;
@@ -96,7 +96,7 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>`;
     }
 
-    // ---------- المفضلة ----------
+    
     const favsBox = document.getElementById("favsBox");
     if (!user.favorites.length) {
       favsBox.innerHTML = `<p class="text-secondary mb-0">مضفتش تمارين للمفضلة. <a href="workouts.html" class="text-brand">شوف التمارين</a></p>`;
@@ -114,19 +114,19 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // إلغاء حجز
+  
   document.getElementById("bookingsBox").addEventListener("click", e => {
     const btn = e.target.closest("[data-cancel]");
     if (!btn) return;
     if (!confirmInline(btn)) return;
-    const user = Auth.currentUser();
+    const user = Auth.getCurrentUser();
     user.bookings = user.bookings.filter(b => b.id !== +btn.dataset.cancel);
-    Auth.updateUser(user);
+    saveUser(user);
     showToast("اتلغى الحجز", "info");
     render();
   });
 
-  // أول ضغطة تسأل "متأكد؟"، والتانية تنفّذ
+  
   function confirmInline(btn) {
     if (btn.dataset.confirm) return true;
     btn.dataset.confirm = "1";
@@ -142,25 +142,25 @@ document.addEventListener("DOMContentLoaded", () => {
     return false;
   }
 
-  // شيل من المفضلة
+  
   document.getElementById("favsBox").addEventListener("click", e => {
     const btn = e.target.closest("[data-unfav]");
     if (!btn) return;
-    const user = Auth.currentUser();
+    const user = Auth.getCurrentUser();
     user.favorites = user.favorites.filter(f => f !== btn.dataset.unfav);
-    Auth.updateUser(user);
+    saveUser(user);
     render();
   });
 
   document.getElementById("profileLogout").addEventListener("click", () => Auth.logout());
 
-  // ---------- تعديل البيانات ----------
+  
   const editName = document.getElementById("editName");
   const editPhone = document.getElementById("editPhone");
   const editPassword = document.getElementById("editPassword");
 
   document.getElementById("editModal").addEventListener("show.bs.modal", () => {
-    const user = Auth.currentUser();
+    const user = Auth.getCurrentUser();
     editName.value = user.name;
     editPhone.value = user.phone;
     editPassword.value = "";
@@ -176,16 +176,16 @@ document.addEventListener("DOMContentLoaded", () => {
     ].every(Boolean);
     if (!ok) return;
 
-    const user = Auth.currentUser();
+    const user = Auth.getCurrentUser();
     user.name = editName.value.trim();
     user.phone = editPhone.value.trim();
     if (editPassword.value) user.password = editPassword.value;
-    Auth.updateUser(user);
+    saveUser(user);
 
     editModal.hide();
     showToast("البيانات اتحفظت ✅");
     render();
-    renderNavbar(); // عشان الاسم يتحدّث فوق
+    renderNavbar(); 
   });
 
   render();

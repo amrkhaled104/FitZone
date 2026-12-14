@@ -1,6 +1,6 @@
-// =====================================================
-// plans.js — صفحة الباقات والاشتراك
-// =====================================================
+
+
+
 
 document.addEventListener("DOMContentLoaded", () => {
   const container = document.getElementById("plansContainer");
@@ -10,9 +10,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const goal = document.getElementById("goal");
   let selectedPlan = null;
 
-  // ---------- رسم الكروت ----------
+  
   function renderPlans() {
-    const user = Auth.currentUser();
+    const user = Auth.getCurrentUser();
     const activePlan = user && user.plan && user.plan.end >= todayISO() ? user.plan : null;
 
     container.innerHTML = PLANS.map(plan => {
@@ -35,7 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>`;
     }).join("");
 
-    // تنبيه لو عنده باقة شغالة
+    
     const alertBox = document.getElementById("currentPlanAlert");
     if (activePlan) {
       const notStarted = activePlan.start > todayISO();
@@ -59,7 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // ---------- جدول المقارنة ----------
+  
   function renderCompareTable() {
     const allFeatures = [...new Set(PLANS.flatMap(p => [...p.features, ...p.missing]))];
     document.getElementById("compareTable").innerHTML = `
@@ -81,15 +81,15 @@ document.addEventListener("DOMContentLoaded", () => {
       </tbody>`;
   }
 
-  // ---------- زرار اشترك ----------
+  
   container.addEventListener("click", e => {
     const btn = e.target.closest(".subscribe-btn");
     if (!btn) return;
 
-    // لازم يكون عامل لوجين
-    if (!Auth.isLoggedIn()) {
+    
+    if (!Auth.getCurrentUser()) {
       showToast("سجّل دخول الأول عشان تشترك", "warning");
-      setTimeout(() => Auth.requireLogin("plans.html"), 1200);
+      setTimeout(() => (window.location.href = "login.html"), 1200);
       return;
     }
 
@@ -104,7 +104,7 @@ document.addEventListener("DOMContentLoaded", () => {
     modal.show();
   });
 
-  // ---------- تأكيد الاشتراك ----------
+  
   form.addEventListener("submit", e => {
     e.preventDefault();
 
@@ -112,7 +112,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const goalOk = setFieldState(goal, goal.value !== "");
     if (!dateOk || !goalOk) return;
 
-    const user = Auth.currentUser();
+    const user = Auth.getCurrentUser();
     user.plan = {
       id: selectedPlan.id,
       name: selectedPlan.name,
@@ -122,7 +122,7 @@ document.addEventListener("DOMContentLoaded", () => {
       goal: goal.value,
       payment: document.querySelector('input[name="payment"]:checked').value
     };
-    Auth.updateUser(user);
+    saveUser(user);
 
     modal.hide();
     showToast(`مبروك! اشتركت في باقة ${selectedPlan.name} 🎉`);

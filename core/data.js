@@ -1,9 +1,9 @@
-// =====================================================
-// data.js — كل داتا الموقع في مكان واحد
-// عشان تضيف تمرين أو مدرب أو مقال جديد، ضيفه هنا بس
-// =====================================================
 
-// ---------- الباقات ----------
+
+
+
+
+
 const PLANS = [
   {
     id: "basic",
@@ -40,19 +40,19 @@ const PLANS = [
   }
 ];
 
-// ---------- المدربين ----------
+
 const TRAINERS = [
-  { id: 1, name: "كابتن عمر خالد", specialty: "كمال أجسام", image: "../assets/images/trainers/trainer1.svg", experience: 8,
+  { id: 1, name: "كابتن عمرو خالد", specialty: "كمال أجسام", image: "../assets/images/trainers/trainer1.svg", experience: 8,
     bio: "بطل الجمهورية في كمال الأجسام سابقًا، متخصص في بناء العضلات وزيادة القوة." },
   { id: 2, name: "كابتن سارة أحمد", specialty: "يوجا ومرونة", image: "../assets/images/trainers/trainer2.svg", experience: 6,
     bio: "مدربة يوجا معتمدة دوليًا، بتساعدك تحسّن مرونتك وتقلل التوتر." },
-  { id: 3, name: "كابتن محمود علي", specialty: "كروس فيت", image: "../assets/images/trainers/trainer3.svg", experience: 5,
+  { id: 3, name: "كابتن احمد النبوي", specialty: "كروس فيت", image: "../assets/images/trainers/trainer3.svg", experience: 5,
     bio: "متخصص في تمارين الكروس فيت والتحمل العالي وحرق الدهون." },
   { id: 4, name: "كابتن نور حسن", specialty: "كارديو وتخسيس", image: "../assets/images/trainers/trainer4.svg", experience: 7,
     bio: "خبرة 7 سنين في برامج التخسيس وتمارين الكارديو مع متابعة غذائية." }
 ];
 
-// ---------- المقالات ----------
+
 const ARTICLES = [
   {
     id: 1,
@@ -108,7 +108,7 @@ const ARTICLES = [
   }
 ];
 
-// ---------- العضلات (للفلترة) ----------
+
 const MUSCLES = {
   all:       { label: "الكل",   icon: "bi-grid" },
   chest:     { label: "صدر",    icon: "bi-shield" },
@@ -120,18 +120,18 @@ const MUSCLES = {
   cardio:    { label: "كارديو", icon: "bi-heart-pulse" }
 };
 
-// ---------- المستويات ----------
-// sets: عدد التكرارات الافتراضي لكل مستوى
+
+
 const LEVELS = {
   beginner:     { label: "مبتدئ", sets: "3 × 10", rest: "90 ثانية" },
   intermediate: { label: "متوسط", sets: "4 × 12", rest: "60 ثانية" },
   advanced:     { label: "محترف", sets: "5 × 15", rest: "45 ثانية" }
 };
 
-// ---------- التمارين ----------
-// كل تمرين ليه GIF بيوضح الحركة في assets/images/exercises
-// الصور من Free Exercise DB (ملكية عامة - Public Domain)
-// amount (اختياري): لو التمرين بالوقت مش بالعدّات
+
+
+
+
 const EXERCISES = [
   { id: "bench-press", name: "Bench Press", nameAr: "بنش برس", muscle: "chest",
     image: "../assets/images/exercises/bench-press.gif",
@@ -183,8 +183,8 @@ const EXERCISES = [
     tip: "ابدأ على أرض مش ناشفة قوي عشان ركبك." }
 ];
 
-// ---------- جدول الأسبوع ----------
-// day: رقم اليوم في JavaScript (0 = الحد ... 6 = السبت)
+
+
 const SCHEDULE = [
   { day: 6, dayName: "السبت",   focus: "صدر + تراي",  exercises: ["bench-press", "push-ups", "dips"] },
   { day: 0, dayName: "الحد",    focus: "ضهر + باي",   exercises: ["pull-ups", "barbell-row", "biceps-curl"] },
@@ -195,12 +195,12 @@ const SCHEDULE = [
   { day: 5, dayName: "الجمعة",  focus: "راحة",        exercises: [] }
 ];
 
-// دالة مساعدة: تجيب التمرين بالـ id
+
 function getExercise(id) {
   return EXERCISES.find(e => e.id === id);
 }
 
-// دالة مساعدة: عدد التكرارات حسب المستوى
+
 function getAmount(exercise, level) {
   if (exercise.amount) return exercise.amount[level];
   return LEVELS[level].sets;

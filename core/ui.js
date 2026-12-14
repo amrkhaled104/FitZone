@@ -1,7 +1,3 @@
-// =====================================================
-// ui.js — حاجات مشتركة في كل الصفحات:
-// Navbar + Footer + Toast + العدّاد + دوال مساعدة
-// =====================================================
 
 const NAV_LINKS = [
   { href: "index.html",    label: "الرئيسية" },
@@ -13,8 +9,7 @@ const NAV_LINKS = [
   { href: "contact.html",  label: "تواصل معانا" }
 ];
 
-// الصفحات الداخلية في مجلد pages، والرئيسية في الجذر
-const PAGES_DIR = window.location.pathname.includes("/pages/");
+const PAGES_DIR = window.location.pathname.includes("/pages/"); 
 
 function pageHref(file) {
   if (file === "index.html") return PAGES_DIR ? "../index.html" : "index.html";
@@ -25,25 +20,23 @@ function currentPage() {
   return window.location.pathname.split("/").pop() || "index.html";
 }
 
-// ---------- Navbar ----------
 function renderNavbar() {
   const box = document.getElementById("navbar");
   if (!box) return;
 
   const page = currentPage();
-  const user = Auth.currentUser();
+  const user = Auth.getCurrentUser();
 
   const links = NAV_LINKS.map(l => `
     <li class="nav-item">
       <a class="nav-link ${page === l.href ? "active" : ""}" href="${pageHref(l.href)}">${l.label}</a>
     </li>`).join("");
 
-  // الجزء الشمال بيتغير حسب المستخدم داخل ولا لأ
   const authPart = user
     ? `
       <div class="dropdown">
         <button class="btn btn-outline-light dropdown-toggle" data-bs-toggle="dropdown">
-          <i class="bi bi-person-circle"></i> أهلًا يا ${escapeHTML(user.name.split(" ")[0])}
+          <i class="bi bi-person-circle"></i> أهلًا يا ${escapeHTML(user.name.split(" ")[0])} 
         </button>
         <ul class="dropdown-menu dropdown-menu-end">
           <li><a class="dropdown-item" href="${pageHref("profile.html")}"><i class="bi bi-person"></i> حسابي</a></li>
@@ -75,45 +68,7 @@ function renderNavbar() {
   if (logoutBtn) logoutBtn.addEventListener("click", () => Auth.logout());
 }
 
-// ---------- Footer ----------
-function renderFooter() {
-  const box = document.getElementById("footer");
-  if (!box) return;
 
-  box.innerHTML = `
-    <footer class="footer-fz pt-5 pb-3">
-      <div class="container">
-        <div class="row g-4">
-          <div class="col-md-4">
-            <h4 class="brand-logo mb-3"><i class="bi bi-lightning-charge-fill"></i> FIT<span>ZONE</span></h4>
-            <p class="text-secondary">مش مجرد جيم، ده المكان اللي هتبدأ فيه نسخة أقوى منك. أجهزة حديثة، مدربين محترفين، وجو بيشجعك تكمّل.</p>
-          </div>
-          <div class="col-md-4">
-            <h5 class="mb-3">روابط سريعة</h5>
-            <ul class="list-unstyled footer-links">
-              ${NAV_LINKS.slice(0, 5).map(l => `<li><a href="${pageHref(l.href)}">${l.label}</a></li>`).join("")}
-            </ul>
-          </div>
-          <div class="col-md-4">
-            <h5 class="mb-3">تواصل معانا</h5>
-            <p class="text-secondary mb-2"><i class="bi bi-geo-alt text-brand"></i> 15 شارع التسعين، التجمع الخامس، القاهرة</p>
-            <p class="text-secondary mb-2"><i class="bi bi-telephone text-brand"></i> 01012345678</p>
-            <p class="text-secondary mb-3"><i class="bi bi-clock text-brand"></i> مفتوح 24 ساعة طول الأسبوع</p>
-            <div class="d-flex gap-3 fs-4 social-links">
-              <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-              <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-              <a href="#" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
-              <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
-            </div>
-          </div>
-        </div>
-        <hr class="border-secondary mt-4">
-        <p class="text-center text-secondary small mb-0">© ${new Date().getFullYear()} FitZone — جميع الحقوق محفوظة</p>
-      </div>
-    </footer>`;
-}
-
-// ---------- Toast (رسالة صغيرة بتظهر وتختفي) ----------
 function showToast(message, type = "success") {
   let container = document.getElementById("toastBox");
   if (!container) {
@@ -140,7 +95,7 @@ function showToast(message, type = "success") {
   toastEl.addEventListener("hidden.bs.toast", () => toastEl.remove());
 }
 
-// ---------- العدّاد (الأرقام اللي بتعد لحد ما توصل) ----------
+
 function initCounters() {
   const counters = document.querySelectorAll("[data-count]");
   if (!counters.length) return;
@@ -158,7 +113,7 @@ function initCounters() {
     requestAnimationFrame(step);
   };
 
-  // يبدأ يعد لما السكشن يظهر على الشاشة
+  
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -171,8 +126,8 @@ function initCounters() {
   counters.forEach(c => observer.observe(c));
 }
 
-// ---------- دوال مساعدة ----------
-// بتمنع إن حد يكتب كود HTML في الفورم ويتنفذ في الصفحة
+
+
 function escapeHTML(str) {
   const div = document.createElement("div");
   div.textContent = str ?? "";
@@ -201,9 +156,31 @@ function daysBetween(fromISO, toISO) {
   return Math.round(ms / 86400000);
 }
 
-// ---------- تشغيل الحاجات المشتركة ----------
+
+function saveUser(user) {
+  const users = Auth.getUsers();
+  const index = users.findIndex(u => u.email === user.email);
+  if (index !== -1) {
+    users[index] = user;
+    Auth.saveUsers(users);
+  }
+}
+
+const Validate = {
+  name: v => v.trim().length >= 3,
+  email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
+  phone: v => /^01[0125][0-9]{8}$/.test(v.trim()),
+  password: v => v.length >= 8 && /[A-Za-z]/.test(v) && /[0-9]/.test(v),
+  notEmpty: v => v.trim().length > 0
+};
+
+function setFieldState(input, isValid) {
+  input.classList.toggle("is-invalid", !isValid);
+  input.classList.toggle("is-valid", isValid);
+  return isValid;
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   renderNavbar();
-  renderFooter();
   initCounters();
 });

@@ -1,6 +1,6 @@
-// =====================================================
-// articles.js — صفحة المقالات
-// =====================================================
+
+
+
 
 document.addEventListener("DOMContentLoaded", () => {
   const grid = document.getElementById("articlesGrid");

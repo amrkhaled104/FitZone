@@ -53,7 +53,7 @@ FitZone/
 ├── core/                   Shared across all pages
 │   ├── data.js             Single source of data: plans, trainers, articles, exercises, schedule
 │   ├── auth.js             Accounts: register/login/logout/requireLogin + validation
-│   └── ui.js               Shared UI: navbar + footer + toast + counters + helpers
+│   └── ui.js               Shared UI: navbar + toast + counters + helpers
 │
 ├── features/               One folder per feature
 │   ├── auth/
