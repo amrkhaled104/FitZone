@@ -17,7 +17,7 @@ FitZone/
 │   ├── workouts.html       Weekly schedule + levels + exercise library + details modal
 │   ├── trainers.html       Trainer cards + session booking modal
 │   ├── articles.html       Article cards + search + article modal
-│   ├── bmi.html            BMI calculator + scale + ideal weight + calories
+│   ├── bmi.html            BMI calculator + ideal weight + calories
 │   └── contact.html        Contact details + message form + character counter
 │
 ├── assets/
@@ -29,10 +29,13 @@ FitZone/
 │       │   ├── hero2.svg   Hero slide 2 (professional trainers) + CTA background
 │       │   └── hero3.svg   Hero slide 3 (know your body) + "Who are we?" image
 │       ├── trainers/
-│       │   ├── trainer1.svg    Trainer Omar Khaled
+│       │   ├── trainer1.svg    Legacy placeholder (unused)
+│       │   ├── trainer2.png    Trainer Suleiman El-Saghir
 │       │   ├── trainer2.svg    Trainer Sara Ahmed
-│       │   ├── trainer3.svg    Trainer Mahmoud Ali
-│       │   └── trainer4.svg    Trainer Nour Hassan
+│       │   ├── trainer3.png    Trainer Taha
+│       │   ├── trainer3.svg    Legacy placeholder (unused)
+│       │   ├── trainer4.jpeg   Trainer Nour Hassan
+│       │   └── trainer4.svg    Legacy placeholder (unused)
 │       └── exercises/
 │           ├── bench-press.gif     Bench Press
 │           ├── push-ups.gif        Push Ups
@@ -58,7 +61,7 @@ FitZone/
 ├── features/               One folder per feature
 │   ├── auth/
 │   │   ├── login.js        Login logic + "Remember me"
-│   │   ├── register.js     Registration logic + password strength
+│   │   ├── register.js     Registration logic + email/field validation + password strength
 │   │   └── profile.js      Account data + stats + plan + bookings + favorites + editing
 │   ├── plans/
 │   │   └── plans.js        Render plans and comparison + subscription
@@ -69,7 +72,7 @@ FitZone/
 │   ├── articles/
 │   │   └── articles.js     Render articles + search + modal
 │   ├── bmi/
-│   │   └── bmi.js          BMI calculation + classification + gauge + calories
+│   │   └── bmi.js          BMI calculation + classification + calories
 │   └── contact/
 │       └── contact.js      Contact form + character counter + saving messages
 │
@@ -87,5 +90,5 @@ FitZone/
 - **`index.html` is at the root** and the other pages are in `pages/`; therefore pages under `pages/` prefix `core/`, `assets/`, and `features/` paths with `../`.
 - **No extra shared files.** Shared functions live in `core/ui.js` or `core/auth.js`, data lives in `core/data.js`, and each page has exactly one JS file under `features/`.
 - **No build output.** The project runs directly from these files.
-- **Images:** hero and trainer images are temporary SVGs; exercise GIFs come from Free Exercise DB (public domain).
+- **Images:** hero images are temporary SVGs; trainer images in `assets/images/trainers/` are a mix of PNG, JPEG, and SVG files; exercise GIFs come from Free Exercise DB (public domain).
 - **Documentation:** start with `README.md`, and see `docs/` for details.

@@ -1,8 +1,3 @@
-
-
-
-
-
 if (Auth.getCurrentUser()) {
   window.location.href = "profile.html";
 }
@@ -11,15 +6,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("registerForm");
   const alertBox = document.getElementById("formAlert");
 
-  
-  document.querySelectorAll(".toggle-pass").forEach(btn => {
+  document.querySelectorAll(".toggle-pass").forEach((btn) => {
     btn.addEventListener("click", () => {
       const input = document.getElementById(btn.dataset.target);
       input.type = input.type === "password" ? "text" : "password";
     });
   });
 
-  form.addEventListener("submit", e => {
+  form.addEventListener("submit", (e) => {
     e.preventDefault();
 
     const name = document.getElementById("name").value.trim();
@@ -30,32 +24,33 @@ document.addEventListener("DOMContentLoaded", () => {
     const gender = document.querySelector('input[name="gender"]:checked').value;
     const terms = document.getElementById("terms").checked;
 
-    
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      alertBox.innerHTML = `<div class="alert alert-danger">اكتب إيميل صحيح</div>`;
+      return;
+    }
+
     if (!name || !email || !phone || !password) {
       alertBox.innerHTML = `<div class="alert alert-danger">املأ كل الحقول الأول</div>`;
       return;
     }
 
-    
     if (password !== confirmPassword) {
       alertBox.innerHTML = `<div class="alert alert-danger">الباسورد مش متطابق</div>`;
       return;
     }
 
-    
     if (!terms) {
       alertBox.innerHTML = `<div class="alert alert-danger">لازم توافق على الشروط والأحكام</div>`;
       return;
     }
 
-    
     const users = Auth.getUsers();
-    if (users.some(u => u.email === email)) {
+    if (users.some((u) => u.email === email)) {
       alertBox.innerHTML = `<div class="alert alert-danger">الإيميل ده متسجل قبل كده</div>`;
       return;
     }
 
-    
     users.push({
       name,
       email,
@@ -66,7 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
       plan: null,
       bookings: [],
       favorites: [],
-      workoutLog: []
+      workoutLog: [],
     });
     Auth.saveUsers(users);
 

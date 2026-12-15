@@ -39,13 +39,13 @@ No build tools, no bundlers, no ES modules, and no extra libraries.
 | Page | Description |
 |---|---|
 | `index.html` | Home: carousel, features, animated counters, about section, CTA |
-| `pages/register.html` | Sign up + validation + password strength meter + terms modal |
+| `pages/register.html` | Sign up + validation (including email format) + password strength meter + terms modal |
 | `pages/login.html` | Login + "Remember me" + show/hide password |
 | `pages/plans.html` | Membership plans + comparison table + FAQ + subscribe modal |
 | `pages/workouts.html` | Weekly workout schedule by level + exercise library + search/filter + favorites |
 | `pages/trainers.html` | Trainer cards + session booking modal |
 | `pages/articles.html` | Article cards + live search + article modal |
-| `pages/bmi.html` | BMI calculator + scale + ideal weight + calories |
+| `pages/bmi.html` | BMI calculator + ideal weight + calories |
 | `pages/contact.html` | Contact details + message form + character counter |
 | `pages/profile.html` | My account (protected): profile data, stats, plan, bookings, favorites, edit profile |
 
@@ -114,7 +114,7 @@ FitZone/
 │   │   └── style.css
 │   └── images/
 │       ├── hero/                  (3 SVG images)
-│       ├── trainers/              (4 SVG images)
+│       ├── trainers/              (trainer photos: PNG, JPEG, and SVG)
 │       └── exercises/             (15 GIF images)
 ├── core/
 │   ├── data.js
@@ -148,7 +148,8 @@ FitZone/
 ## Images
 
 - **Exercises:** every exercise has a demo GIF under `assets/images/exercises/`. Images come from [Free Exercise DB](https://github.com/yuhonas/free-exercise-db) and are public domain.
-- **Trainers and hero:** temporary SVG images. To replace them, put your images in `assets/images/trainers/` or `assets/images/hero/` and update the `image` path in `core/data.js`.
+- **Trainers:** trainer photos are stored in `assets/images/trainers/` (a mix of PNG, JPEG, and SVG files). To replace one, put the new image in that folder and update the `image` path in `core/data.js`. Trainer cards use a fixed 300px image height with `object-fit: cover` and `object-position: center 25%`.
+- **Hero:** temporary SVG images in `assets/images/hero/`.
 
 ## Documentation
 

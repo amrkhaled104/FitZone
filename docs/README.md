@@ -65,7 +65,7 @@ No extra libraries, no build tools, and no backend.
 | Page | What it does |
 |---|---|
 | `index.html` | Home: hero carousel, gym features, stats and counters |
-| `pages/register.html` | Create a new account with validation |
+| `pages/register.html` | Create a new account with validation (including email format) |
 | `pages/login.html` | Sign in with "Remember me" |
 | `pages/plans.html` | Plans, comparison, and subscription |
 | `pages/workouts.html` | Weekly workout schedule + exercise library |

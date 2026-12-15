@@ -84,7 +84,7 @@ Each page has exactly one file inside its feature folder:
 
 | File | Responsibility |
 |---|---|
-| `features/auth/register.js` | Registration form + password strength |
+| `features/auth/register.js` | Registration form + email/field validation + password strength |
 | `features/auth/login.js` | Login form + "Remember me" |
 | `features/auth/profile.js` | Account data + stats + editing |
 | `features/plans/plans.js` | Plan cards + comparison + subscription |
